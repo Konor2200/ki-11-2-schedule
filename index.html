@@ -6,6 +6,7 @@
   <title>Розклад КІ-11.2</title>
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#166534">
   <style>
     :root {
@@ -47,9 +48,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      gap: 8px;
     }
     h1 { font-size: 20px; font-weight: 700; }
+    .header-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
     .week-btn {
       border: 1px solid var(--border);
       background: var(--card);
@@ -59,7 +62,20 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
+
+    .status-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .status-banner strong { color: var(--accent); }
 
     .days {
       display: grid;
@@ -94,6 +110,13 @@
       gap: 12px;
       align-items: flex-start;
     }
+    .card.is-now {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .card.is-next {
+      border-color: var(--accent);
+    }
     .time {
       min-width: 52px;
       font-size: 14px;
@@ -110,18 +133,32 @@
     .info { flex: 1; }
     .subject { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
     .meta { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      align-items: center;
+    }
     .badge {
       display: inline-block;
       font-size: 11px;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 6px;
-      margin-top: 6px;
       color: #fff;
     }
     .lec { background: var(--lec); }
     .prac { background: var(--prac); }
     .lab { background: var(--lab); }
+    .state-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+    }
 
     .empty {
       text-align: center;
@@ -131,19 +168,55 @@
       border: 1px dashed var(--border);
       border-radius: 14px;
     }
+
+    .quick-links {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quick-link {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>КІ-11.2</h1>
+    <div>
+      <h1>КІ-11.2</h1>
+      <div class="header-sub" id="dayHint"></div>
+    </div>
     <button id="weekToggle" class="week-btn"></button>
   </header>
 
+  <div class="status-banner" id="statusBanner" style="display:none;"></div>
   <div class="days" id="daysNav"></div>
   <div class="list" id="scheduleList"></div>
 
+  <div class="quick-links">
+    <a class="quick-link" href="https://docs.google.com/spreadsheets/d/1xu56-lkHNBehNmeJ77FXA9XO0DeiyTr5jHkKZvFc2Rg/edit?gid=1178437768#gid=1178437768" target="_blank" rel="noopener">
+      Оригінальна таблиця
+    </a>
+    <a class="quick-link" href="https://github.com/Konor2200" target="_blank" rel="noopener">
+      Мій GitHub
+    </a>
+  </div>
+
   <script>
+    // Початок семестру (перший понеділок = Чисельник). За потреби зміни дату:
+    const SEMESTER_START = "2026-09-07";
+
     const times = {
       "08:30": "09:50",
       "10:20": "11:40",
@@ -182,16 +255,66 @@
       ]
     };
 
-    const today = new Date().getDay();
-    let activeDay = (today >= 1 && today <= 5) ? today - 1 : 0;
-    let week = localStorage.getItem("week_ki112") || "num";
+    function toMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function formatDiff(mins) {
+      if (mins < 60) return `${mins} хв`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m ? `${h} год ${m} хв` : `${h} год`;
+    }
+
+    function getAutoWeek(date) {
+      const start = new Date(SEMESTER_START + "T00:00:00");
+      const diffWeeks = Math.floor((date - start) / (7 * 24 * 60 * 60 * 1000));
+      return Math.abs(diffWeeks) % 2 === 0 ? "num" : "den";
+    }
+
+    function getInitialState() {
+      const now = new Date();
+      const jsDay = now.getDay(); // 0=Нд, 1=Пн ... 6=Сб
+      const autoWeek = getAutoWeek(now);
+
+      if (jsDay === 0 || jsDay === 6) {
+        return { day: 0, week: autoWeek, label: "На понеділок" };
+      }
+
+      const todayIdx = jsDay - 1;
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const todayItems = (data[todayIdx] || []).filter(p => p.w === "all" || p.w === autoWeek);
+      const lastEnd = todayItems.length ? Math.max(...todayItems.map(p => toMinutes(times[p.start]))) : 0;
+
+      if (todayItems.length && nowMin > lastEnd) {
+        const nextDay = todayIdx < 4 ? todayIdx + 1 : 0;
+        const nextLabel = todayIdx < 4 ? "Показано на завтра" : "На понеділок";
+        return { day: nextDay, week: autoWeek, label: nextLabel };
+      }
+
+      return { day: todayIdx, week: autoWeek, label: "Сьогодні" };
+    }
+
+    const initial = getInitialState();
+    let activeDay = initial.day;
+    let week = initial.week;
+    let autoMode = true;
 
     const daysNav = document.getElementById("daysNav");
     const list = document.getElementById("scheduleList");
     const weekBtn = document.getElementById("weekToggle");
+    const dayHint = document.getElementById("dayHint");
+    const banner = document.getElementById("statusBanner");
 
     function render() {
-      weekBtn.textContent = week === "num" ? "Тиждень: Чисельник" : "Тиждень: Знаменник";
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const realTodayIdx = now.getDay() >= 1 && now.getDay() <= 5 ? now.getDay() - 1 : -1;
+      const isViewingToday = activeDay === realTodayIdx && week === getAutoWeek(now);
+
+      weekBtn.textContent = (week === "num" ? "Чисельник" : "Знаменник") + (autoMode ? " (авто)" : "");
+      dayHint.textContent = isViewingToday ? "Сьогодні" : (initial.day === activeDay && initial.label !== "Сьогодні" ? initial.label : days[activeDay]);
 
       daysNav.innerHTML = "";
       days.forEach((d, i) => {
@@ -205,20 +328,56 @@
       const items = (data[activeDay] || []).filter(p => p.w === "all" || p.w === week);
       list.innerHTML = "";
 
+      let bannerHtml = "";
+      let activeIndex = -1;
+      let nextIndex = -1;
+
+      if (isViewingToday && items.length) {
+        items.forEach((p, idx) => {
+          const s = toMinutes(p.start);
+          const e = toMinutes(times[p.start]);
+          if (nowMin >= s && nowMin < e) {
+            activeIndex = idx;
+            bannerHtml = `<strong>Зараз:</strong> ${p.name} (${p.room}) · до кінця ${formatDiff(e - nowMin)}`;
+          } else if (nowMin < s && nextIndex === -1) {
+            nextIndex = idx;
+          }
+        });
+
+        if (activeIndex === -1 && nextIndex !== -1) {
+          const np = items[nextIndex];
+          const diff = toMinutes(np.start) - nowMin;
+          bannerHtml = `<strong>Наступна:</strong> ${np.name} (${np.room}) · через ${formatDiff(diff)}`;
+        }
+      }
+
+      if (bannerHtml) {
+        banner.style.display = "block";
+        banner.innerHTML = bannerHtml;
+      } else {
+        banner.style.display = "none";
+      }
+
       if (!items.length) {
-        list.innerHTML = '<div class="empty">На цей день пар немає 🎉</div>';
+        list.innerHTML = '<div class="empty">На цей день пар немає</div>';
         return;
       }
 
-      items.forEach(p => {
+      items.forEach((p, idx) => {
         const el = document.createElement("div");
-        el.className = "card";
+        const isNow = idx === activeIndex;
+        const isNext = activeIndex === -1 && idx === nextIndex;
+        el.className = "card" + (isNow ? " is-now" : "") + (isNext ? " is-next" : "");
         el.innerHTML = `
           <div class="time">${p.start}<span>${times[p.start] || ""}</span></div>
           <div class="info">
             <div class="subject">${p.name}</div>
             <div class="meta">${p.room}${p.teacher ? " · " + p.teacher : ""}</div>
-            <span class="badge ${p.type}">${p.typeLabel}</span>
+            <div class="badges">
+              <span class="badge ${p.type}">${p.typeLabel}</span>
+              ${isNow ? '<span class="state-tag">Зараз</span>' : ""}
+              ${isNext ? '<span class="state-tag">Наступна</span>' : ""}
+            </div>
           </div>
         `;
         list.appendChild(el);
@@ -226,12 +385,17 @@
     }
 
     weekBtn.onclick = () => {
+      autoMode = false;
       week = week === "num" ? "den" : "num";
-      localStorage.setItem("week_ki112", week);
       render();
     };
 
     render();
+    setInterval(render, 30000);
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>
