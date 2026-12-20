@@ -1,0 +1,15 @@
+{
+  "name": "Розклад КІ-11.2",
+  "short_name": "КІ-11.2",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#166534",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
