@@ -7,17 +7,37 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta name="theme-color" content="#111215">
+  <meta name="theme-color" content="#0b0e13">
   <style>
     :root {
-      --bg: #111215;
-      --surface: #181a1f;
-      --surface-2: #22252c;
-      --ink: #f4f4f6;
-      --muted: #9a9ea8;
-      --line: rgba(244, 244, 246, 0.12);
-      --accent: #e5533d;
+      /* Оригінальна тема (з самого початку) */
+      --bg: #0b0e13;
+      --surface: #131822;
+      --surface-2: #1a2230;
+      --ink: #f3f6fa;
+      --muted: #8e9bb0;
+      --line: #253044;
+      --accent: #22c55e;
+      --accent-ink: #06210f;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --bg-sidebar: #131822;
+      --bg-card: #1a2230;
+      --bg-control: #222d40;
+    }
+
+    body[data-theme="light"] {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --ink: #0f172a;
+      --muted: #556275;
+      --line: #dce3ec;
+      --accent: #16a34a;
       --accent-ink: #ffffff;
+      --accent-soft: rgba(22, 163, 74, 0.12);
+      --bg-sidebar: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-control: #e2e8f0;
     }
 
     body[data-theme="paper"] {
@@ -29,17 +49,10 @@
       --line: rgba(22, 22, 24, 0.14);
       --accent: #1d4ed8;
       --accent-ink: #ffffff;
-    }
-
-    body[data-theme="void"] {
-      --bg: #000000;
-      --surface: #090a0c;
-      --surface-2: #14161a;
-      --ink: #ffffff;
-      --muted: #8b909a;
-      --line: rgba(255, 255, 255, 0.16);
-      --accent: #f59e0b;
-      --accent-ink: #000000;
+      --accent-soft: rgba(29, 78, 216, 0.12);
+      --bg-sidebar: #fbfaf7;
+      --bg-card: #ece8df;
+      --bg-control: #e2ddd2;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -48,8 +61,9 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+      line-height: 1.35;
       overflow-x: hidden;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -60,7 +74,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
@@ -68,17 +82,15 @@
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-title {
       margin: 0;
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
     }
     .brand-sub {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 5px;
+      margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -91,172 +103,257 @@
       display: grid;
       place-items: center;
       border-radius: 10px;
-      background: var(--surface-2);
+      background: var(--bg-control);
       border: 1px solid var(--line);
       color: var(--accent);
+      font-size: 1.05rem;
     }
-    .nltu-logo svg { width: 20px; height: 20px; }
 
-    button, select, input {
+    button, select {
       font: inherit;
       color: var(--ink);
-      background: transparent;
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 999px;
-      min-height: 36px;
+      border-radius: 12px;
+      min-height: 38px;
       padding: 0 12px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
     }
 
     button { cursor: pointer; transition: transform 0.12s ease, opacity 0.15s ease; }
-    button:active { transform: scale(0.97); opacity: 0.8; }
+    button:active { transform: scale(0.97); opacity: 0.82; }
 
     .meta-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 0 14px;
+      padding: 10px 0 12px;
       font-size: 0.8rem;
       color: var(--muted);
     }
-    .meta-strip button { min-height: 28px; padding: 0 10px; font-size: 0.76rem; }
+    .meta-strip button { min-height: 28px; padding: 0 10px; font-size: 0.76rem; border-radius: 8px; }
+
+    .live-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+    .live-strip.visible { display: flex; }
+    .live-tag { color: var(--accent); font-weight: 700; margin-right: 6px; }
+    .time-sub { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.8rem; }
 
     .days {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 14px;
+      gap: 2px;
     }
     .day-btn {
-      border: none; border-radius: 0; background: transparent;
-      color: var(--muted); padding: 10px 4px 12px; position: relative; font-size: 0.92rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      min-height: 36px;
+      border-radius: 10px;
+      font-size: 0.9rem;
     }
-    .day-btn.active { color: var(--ink); }
-    .day-btn.active::after {
-      content: ""; position: absolute; left: 16%; right: 16%; bottom: -1px;
-      height: 2px; background: var(--accent);
+    .day-btn.active {
+      color: var(--ink);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
     }
-
-    .live-strip {
-      display: none; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 12px; margin-bottom: 14px; background: var(--surface);
-      border-left: 3px solid var(--accent); border-radius: 2px 10px 10px 2px; font-size: 0.84rem;
-    }
-    .live-strip.visible { display: flex; }
-    .live-tag { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; margin-right: 6px; }
 
     .swipe-stage { overflow: hidden; touch-action: pan-y; }
     .lessons {
-      display: flex; flex-direction: column;
-      transform: translateX(0); opacity: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(0);
+      opacity: 1;
       transition: transform 0.2s ease, opacity 0.18s ease;
     }
     .lessons.dragging { transition: none; }
     .lessons.prep-right { transition: none; transform: translateX(24px); opacity: 0; }
     .lessons.prep-left { transition: none; transform: translateX(-24px); opacity: 0; }
 
-    .lesson {
-      display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px;
-      padding: 16px 4px; border-bottom: 1px solid var(--line);
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
     }
-    .lesson.now { background: linear-gradient(90deg, rgba(229, 83, 61, 0.08), transparent 65%); }
-    .lesson-body { min-width: 0; }
-    .time-main { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.98rem; }
-    .time-sub { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
-    .lesson-title { font-size: 1.04rem; font-weight: 700; overflow-wrap: anywhere; }
+    .card.now { border-color: var(--accent); }
+    .card-body { min-width: 0; }
+    .time-main { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1rem; }
+    .subject { font-size: 1.02rem; font-weight: 700; overflow-wrap: anywhere; }
     .teacher-link {
-      border: none; padding: 0; min-height: 0; margin: 4px 0 10px;
-      font-size: 0.84rem; font-weight: 500; color: var(--muted); display: block; text-align: left;
-      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      border: none; padding: 0; min-height: 0; margin: 4px 0 8px;
+      background: transparent; font-size: 0.85rem; font-weight: 500; color: var(--muted);
+      display: block; text-align: left; max-width: 100%; overflow: hidden;
+      text-overflow: ellipsis; white-space: nowrap;
     }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .pill {
-      font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.75rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
       background: var(--surface-2); color: var(--ink); max-width: 100%;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .pill.accent { background: var(--accent); color: var(--accent-ink); }
+    .tag.accent { background: var(--accent); color: var(--accent-ink); }
 
-    .footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    .empty, .box {
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
     .footer a, .footer button {
       display: flex; align-items: center; justify-content: center;
       min-height: 44px; text-decoration: none; border-radius: 12px;
     }
     .footer .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
+    /* Оверлей з легким блюром решти меню / контенту */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 998;
+    }
+    .sidebar-overlay.active { opacity: 1; pointer-events: auto; }
+
     /* Бокове меню */
-    .backdrop {
-      position: fixed; inset: 0; background: rgba(5, 7, 11, 0.62);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      opacity: 0; pointer-events: none; transition: opacity 0.24s ease; z-index: 40;
-    }
-    .backdrop.open { opacity: 1; pointer-events: auto; }
-
-    .drawer {
-      position: fixed; top: 10px; left: 10px; bottom: 10px; width: min(88vw, 344px);
-      background: color-mix(in srgb, var(--surface) 94%, transparent);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--line); border-radius: 24px;
-      padding: calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      transform: translateX(calc(-100% - 20px));
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      max-width: 85vw;
+      height: 100dvh;
+      background: var(--bg-sidebar);
+      color: var(--ink);
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(-100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow-y: auto; z-index: 41; display: flex; flex-direction: column; gap: 12px;
+      z-index: 999;
+      border-right: 1px solid var(--line);
+      overflow-y: auto;
     }
-    .drawer.open { transform: translateX(0); }
+    .sidebar.active { transform: translateX(0); }
 
-    .drawer-hero {
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px;
-      padding: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    .status-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
-    .drawer-hero-main { display: flex; gap: 10px; min-width: 0; }
-    .drawer-hero-title { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-    .drawer-hero-live {
-      font-size: 0.78rem; color: var(--muted); margin-top: 4px;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    .status-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
     }
-    .drawer-close {
-      width: 34px; height: 34px; min-height: 34px; padding: 0; border-radius: 999px;
-      display: inline-flex; align-items: center; justify-content: center; background: var(--surface);
-    }
-
-    .drawer-quick-themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .quick-theme-btn { min-height: 34px; padding: 0 8px; border-radius: 10px; font-size: 0.78rem; background: var(--surface-2); }
-    .quick-theme-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-
-    .drawer-field { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 10px; }
-    .drawer-field span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
-    .drawer select { width: 100%; background: var(--surface-2); border-radius: 12px; min-height: 38px; }
-
-    .drawer-sep { height: 1px; background: var(--line); margin: 2px 0; }
-    .drawer-cache-btn {
-      width: 100%; min-height: 42px; border-radius: 12px; background: var(--surface-2);
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    .status-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
+    .sidebar-controls { display: flex; flex-direction: column; gap: 10px; }
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .select-wrapper select {
+      background: var(--bg-control);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      min-width: 126px;
+      min-height: 36px;
+      padding: 0 10px;
+    }
+
+    .sidebar-divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 2px 0;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      background: transparent;
+      color: var(--ink);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .action-btn:hover { background: var(--bg-card); }
+    .refresh-icon { display: inline-block; font-size: 1rem; }
+    .action-btn.loading .refresh-icon { animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Модалка викладача */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
     }
     .modal-bg.open { display: flex; }
-    .modal { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .modal {
+      width: 100%; max-width: 360px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+    }
     .modal-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; font-size: 0.84rem; }
-    .box { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <button id="menuBtn" type="button" aria-label="Меню">☰</button>
-        <span class="nltu-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4Z"/>
-            <path d="M12 8v8M9 11l3 2 3-2"/>
-          </svg>
-        </span>
+        <button id="menuOpenBtn" type="button" aria-label="Відкрити меню">☰</button>
+        <span class="nltu-logo" aria-hidden="true">🌿</span>
         <div style="min-width:0;">
           <h1 class="brand-title" id="title">КІ-11.1</h1>
           <div class="brand-sub" id="subtitle">НЛТУУ · Сьогодні</div>
@@ -275,7 +372,7 @@
       <span id="liveTimer" class="time-sub"></span>
     </div>
 
-    <nav class="days" id="daysBar"></nav>
+    <nav class="days" id="daysBar" aria-label="Дні тижня"></nav>
 
     <div class="swipe-stage" id="swipeStage">
       <div class="lessons" id="lessonsList"></div>
@@ -287,60 +384,53 @@
     </div>
   </div>
 
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="drawer" id="drawer" aria-label="Бокове меню">
-    <div class="drawer-hero">
-      <div class="drawer-hero-main">
-        <span class="nltu-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4Z"/>
-            <path d="M12 8v8M9 11l3 2 3-2"/>
-          </svg>
-        </span>
-        <div style="min-width:0;">
-          <div class="drawer-hero-title" id="drawerGroupTitle">НЛТУУ · КІ-11.1</div>
-          <div class="drawer-hero-live" id="drawerLiveStatus">Розклад готовий</div>
+  <!-- Оверлей з блюром -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- Бокове меню -->
+  <aside id="sidebar" class="sidebar" aria-hidden="true">
+    <div class="status-card">
+      <div class="status-title">
+        <span>🌿</span>
+        <span id="sidebarUniversityGroup">НЛТУУ · КІ-11.1</span>
+      </div>
+      <div class="status-subtitle" id="currentLesson">Зараз: Фізика · а.В</div>
+    </div>
+
+    <div class="sidebar-controls">
+      <div class="control-row">
+        <label for="groupSelect">Група</label>
+        <div class="select-wrapper">
+          <select id="groupSelect">
+            <option value="КІ-11.1">КІ-11.1</option>
+            <option value="КІ-11.2">КІ-11.2</option>
+            <option value="КІ-12.1">КІ-12.1</option>
+            <option value="КІ-12.2">КІ-12.2</option>
+          </select>
         </div>
       </div>
-      <button id="closeDrawerBtn" class="drawer-close" type="button" aria-label="Закрити">✕</button>
+
+      <div class="control-row">
+        <label for="themeSelect">Тема</label>
+        <div class="select-wrapper">
+          <select id="themeSelect">
+            <option value="original">Оригінальна</option>
+            <option value="light">Світла</option>
+            <option value="paper">Паперова</option>
+          </select>
+        </div>
+      </div>
     </div>
 
-    <div class="drawer-quick-themes" id="quickThemes">
-      <button class="quick-theme-btn" data-theme="auto" type="button">Авто</button>
-      <button class="quick-theme-btn" data-theme="editorial" type="button">Графіт</button>
-      <button class="quick-theme-btn" data-theme="void" type="button">Void</button>
-    </div>
+    <hr class="sidebar-divider" />
 
-    <div class="drawer-sep"></div>
-
-    <div class="drawer-field">
-      <span>Група</span>
-      <select id="groupSelect">
-        <option value="КІ-11.1">КІ-11.1</option>
-        <option value="КІ-11.2">КІ-11.2</option>
-        <option value="КІ-12.1">КІ-12.1</option>
-        <option value="КІ-12.2">КІ-12.2</option>
-      </select>
-    </div>
-
-    <div class="drawer-field">
-      <span>Тема</span>
-      <select id="themeSelect">
-        <option value="auto">Авто</option>
-        <option value="editorial">Графіт</option>
-        <option value="void">Void</option>
-        <option value="paper">Папір</option>
-      </select>
-    </div>
-
-    <div class="drawer-sep"></div>
-
-    <button id="forceRefreshBtn" class="drawer-cache-btn" type="button">
-      <span aria-hidden="true">↻</span>
+    <button id="refreshCacheBtn" class="action-btn" type="button">
+      <span class="refresh-icon">↻</span>
       <span>Оновити кеш</span>
     </button>
   </aside>
 
+  <!-- Модалка викладача -->
   <div class="modal-bg" id="infoModal">
     <div class="modal">
       <h3 id="infoTitle" style="margin:0 0 4px;"></h3>
@@ -354,7 +444,9 @@
     const SEMESTER_START = "2026-09-07";
     const DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт"];
     const SCHEDULE_URL = "./schedule.json";
-    const CACHE_KEY = "ki_schedule_cache_v7";
+    const CACHE_KEY = "ki_schedule_cache_v8";
+    const ALLOWED_THEMES = ["original", "light", "paper"];
+    const THEME_COLORS = { original: "#0b0e13", light: "#f4f6f9", paper: "#f6f4ef" };
 
     let SCHEDULE = {
       "КІ-11.1": { "Пн": [], "Вт": [], "Ср": [], "Чт": [], "Пт": [] },
@@ -383,42 +475,37 @@
       group: ["КІ-11.1", "КІ-11.2", "КІ-12.1", "КІ-12.2"].includes(savedGroup) ? savedGroup : "КІ-11.1",
       day: ctx0.day,
       week: ctx0.week,
-      theme: localStorage.getItem("ki_theme") || "auto"
+      theme: ALLOWED_THEMES.includes(localStorage.getItem("ki_theme")) ? localStorage.getItem("ki_theme") : "original"
     };
 
-    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const themeSelect = document.getElementById("themeSelect");
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const lessonsList = document.getElementById("lessonsList");
     const swipeStage = document.getElementById("swipeStage");
 
-    function syncDrawerUI(liveLabel) {
-      document.getElementById("drawerGroupTitle").textContent = `НЛТУУ · ${state.group}`;
-      if (liveLabel) document.getElementById("drawerLiveStatus").textContent = liveLabel;
-      document.querySelectorAll("#quickThemes .quick-theme-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.theme === state.theme);
-      });
+    function applyTheme(themeName = state.theme) {
+      const theme = ALLOWED_THEMES.includes(themeName) ? themeName : "original";
+      state.theme = theme;
+      document.body.dataset.theme = theme;
+      themeSelect.value = theme;
+      if (themeMeta) themeMeta.setAttribute("content", THEME_COLORS[theme]);
+      localStorage.setItem("ki_theme", theme);
     }
 
-    function applyTheme() {
-      const resolved = state.theme === "auto" ? (mq.matches ? "paper" : "editorial") : state.theme;
-      document.body.dataset.theme = resolved;
-      document.getElementById("themeSelect").value = state.theme;
-      localStorage.setItem("ki_theme", state.theme);
-      const colors = { editorial: "#111215", paper: "#f6f4ef", void: "#000000" };
-      if (themeMeta) themeMeta.setAttribute("content", colors[resolved] || "#111215");
-      syncDrawerUI();
-    }
-
-    function setDrawer(open) {
-      document.getElementById("drawer").classList.toggle("open", open);
-      document.getElementById("backdrop").classList.toggle("open", open);
+    function toggleMenu(open) {
+      sidebar.classList.toggle("active", open);
+      overlay.classList.toggle("active", open);
+      sidebar.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
     }
 
     function openModal(title, sub, items) {
       document.getElementById("infoTitle").textContent = title;
       document.getElementById("infoSub").textContent = sub;
       document.getElementById("infoList").innerHTML = items.length
-        ? items.map((x) => `<div class="box">${x}</div>`).join("")
+        ? items.map((x) => `<div class="box" style="border-style:solid;text-align:left;padding:10px 12px;color:var(--ink);">${x}</div>`).join("")
         : `<div class="box">Нічого не знайдено.</div>`;
       document.getElementById("infoModal").classList.add("open");
     }
@@ -447,6 +534,7 @@
 
       document.getElementById("groupSelect").value = state.group;
       document.getElementById("title").textContent = state.group;
+      document.getElementById("sidebarUniversityGroup").textContent = `НЛТУУ · ${state.group}`;
       document.getElementById("weekBtn").textContent = state.week === "num" ? "Чисельник" : "Знаменник";
 
       const lessons = (SCHEDULE[state.group]?.[state.day] || []).filter((l) => l.w === "all" || l.w === state.week);
@@ -459,7 +547,7 @@
 
       const live = document.getElementById("liveStrip");
       live.classList.remove("visible");
-      let nowIdx = -1, nextIdx = -1, drawerStatus = `${dayLabel} · без активної пари`;
+      let nowIdx = -1, nextIdx = -1, drawerLive = `${dayLabel} · без активної пари`;
 
       if (isToday && lessons.length) {
         lessons.forEach((l, i) => {
@@ -469,7 +557,7 @@
             document.getElementById("liveText").innerHTML = `<span class="live-tag">Зараз</span>${esc(l.subject)} · ${esc(l.room)}`;
             document.getElementById("liveTimer").textContent = `до кінця ${fmtMin(e - nowMin)}`;
             live.classList.add("visible");
-            drawerStatus = `Зараз: ${l.subject} · ${l.room}`;
+            drawerLive = `Зараз: ${l.subject} · ${l.room}`;
           } else if (nowMin < s && nextIdx === -1) nextIdx = i;
         });
         if (nowIdx === -1 && nextIdx !== -1) {
@@ -477,13 +565,13 @@
           document.getElementById("liveText").innerHTML = `<span class="live-tag">Далі</span>${esc(nl.subject)} · ${esc(nl.room)}`;
           document.getElementById("liveTimer").textContent = `через ${fmtMin(toMin(nl.start) - nowMin)}`;
           live.classList.add("visible");
-          drawerStatus = `Далі: ${nl.subject} · ${nl.room}`;
+          drawerLive = `Далі: ${nl.subject} · ${nl.room}`;
         }
       }
-      syncDrawerUI(drawerStatus);
+      document.getElementById("currentLesson").textContent = drawerLive;
 
       if (!lessons.length) {
-        lessonsList.innerHTML = `<div class="box" style="text-align:center;padding:24px;">Пар за фільтром немає.</div>`;
+        lessonsList.innerHTML = `<div class="empty">Пар немає.</div>`;
         return;
       }
 
@@ -491,19 +579,19 @@
         const isNow = isToday && i === nowIdx;
         const isNext = isToday && nowIdx === -1 && i === nextIdx;
         return `
-          <article class="lesson ${isNow ? "now" : ""}">
+          <article class="card ${isNow ? "now" : ""}">
             <div>
               <div class="time-main">${esc(l.start)}</div>
               <div class="time-sub">${esc(l.end)}</div>
             </div>
-            <div class="lesson-body">
-              <div class="lesson-title">${esc(l.subject)}</div>
+            <div class="card-body">
+              <div class="subject">${esc(l.subject)}</div>
               <button type="button" class="teacher-link" data-t="${encodeURIComponent(l.teacher || "—")}">${esc(l.teacher || "—")}</button>
-              <div class="meta-row">
-                <span class="pill">${esc(l.type)}</span>
-                <span class="pill">${esc(l.room)} · ${esc(l.building)}</span>
-                ${isNow ? `<span class="pill accent">Зараз</span>` : ""}
-                ${isNext ? `<span class="pill accent">Наступна</span>` : ""}
+              <div class="tags">
+                <span class="tag">${esc(l.type)}</span>
+                <span class="tag">${esc(l.room)} · ${esc(l.building)}</span>
+                ${isNow ? `<span class="tag accent">Зараз</span>` : ""}
+                ${isNext ? `<span class="tag accent">Наступна</span>` : ""}
               </div>
             </div>
           </article>`;
@@ -566,21 +654,26 @@
     swipeStage.addEventListener("touchend", endSwipe, { passive: true });
     swipeStage.addEventListener("touchcancel", endSwipe, { passive: true });
 
-    document.getElementById("menuBtn").onclick = () => setDrawer(true);
-    document.getElementById("closeDrawerBtn").onclick = () => setDrawer(false);
-    document.getElementById("backdrop").onclick = () => setDrawer(false);
-    document.getElementById("closeInfoBtn").onclick = () => document.getElementById("infoModal").classList.remove("open");
-    document.getElementById("infoModal").onclick = (e) => { if (e.target.id === "infoModal") e.currentTarget.classList.remove("open"); };
-    document.getElementById("groupSelect").onchange = (e) => { state.group = e.target.value; localStorage.setItem("ki_group", state.group); renderContent(); };
-    document.getElementById("themeSelect").onchange = (e) => { state.theme = e.target.value; applyTheme(); };
-    mq.addEventListener("change", () => { if (state.theme === "auto") applyTheme(); });
-    document.getElementById("weekBtn").onclick = () => { state.week = state.week === "num" ? "den" : "num"; renderContent(); };
-
-    document.querySelectorAll("#quickThemes .quick-theme-btn").forEach((btn) => {
-      btn.onclick = () => { state.theme = btn.dataset.theme; applyTheme(); };
+    document.getElementById("menuOpenBtn").onclick = () => toggleMenu(true);
+    overlay.onclick = () => toggleMenu(false);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sidebar.classList.contains("active")) toggleMenu(false);
     });
 
-    document.getElementById("forceRefreshBtn").onclick = async () => {
+    document.getElementById("closeInfoBtn").onclick = () => document.getElementById("infoModal").classList.remove("open");
+    document.getElementById("infoModal").onclick = (e) => { if (e.target.id === "infoModal") e.currentTarget.classList.remove("open"); };
+
+    document.getElementById("groupSelect").onchange = (e) => {
+      state.group = e.target.value;
+      localStorage.setItem("ki_group", state.group);
+      renderContent();
+    };
+    themeSelect.onchange = (e) => applyTheme(e.target.value);
+    document.getElementById("weekBtn").onclick = () => { state.week = state.week === "num" ? "den" : "num"; renderContent(); };
+
+    const refreshBtn = document.getElementById("refreshCacheBtn");
+    refreshBtn.onclick = async () => {
+      refreshBtn.classList.add("loading");
       if ("serviceWorker" in navigator) {
         const regs = await navigator.serviceWorker.getRegistrations();
         await Promise.all(regs.map((r) => r.unregister()));
@@ -628,14 +721,14 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {});
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
       });
     }
 
     const cached0 = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
     if (cached0?.data?.["КІ-11.1"]) SCHEDULE = cached0.data;
 
-    applyTheme();
+    applyTheme(state.theme);
     renderContent();
     syncSchedule();
     setInterval(renderContent, 30000);
