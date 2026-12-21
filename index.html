@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#166534">
   <style>
     :root {
-      --bg: #0b0f14;
-      --surface: #121821;
-      --surface-2: #18212e;
+      --bg: #0b0e13;
+      --surface: #131822;
+      --surface-2: #1a2230;
       --text: #f3f6fa;
-      --muted: #94a3b8;
-      --border: #243042;
+      --muted: #8e9bb0;
+      --border: #253044;
       --accent: #22c55e;
       --accent-soft: rgba(34, 197, 94, 0.14);
       --lecture: #3b82f6;
@@ -23,14 +23,14 @@
     }
 
     body.light {
-      --bg: #f3f5f8;
+      --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-2: #eef2f6;
+      --surface-2: #eef2f7;
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #556275;
       --border: #dce3ec;
       --accent: #16a34a;
-      --accent-soft: rgba(22, 163, 74, 0.12);
+      --accent-soft: rgba(22, 163, 74, 0.11);
     }
 
     * {
@@ -43,43 +43,42 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
+      padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
       line-height: 1.35;
       overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .app {
-      max-width: 560px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
-    .topbar {
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .title-wrap h1 {
+    .header h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
 
-    .subtitle {
+    .header-meta {
       font-size: 0.82rem;
       color: var(--muted);
       margin-top: 2px;
     }
 
-    .toolbar {
-      display: grid;
-      grid-template-columns: 1fr auto;
+    .header-actions {
+      display: flex;
       gap: 8px;
-      margin-bottom: 12px;
+      align-items: center;
     }
 
     select,
@@ -89,66 +88,103 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      font-size: 0.95rem;
-      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 40px;
       cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
     }
 
     button:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     select {
-      padding: 0 36px 0 12px;
-      font-weight: 600;
+      padding: 0 32px 0 12px;
       appearance: none;
       background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
         linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-      background-position: calc(100% - 16px) 19px, calc(100% - 11px) 19px;
+      background-position: calc(100% - 14px) 17px, calc(100% - 9px) 17px;
       background-size: 5px 5px, 5px 5px;
       background-repeat: no-repeat;
     }
 
-    .icon-btn {
-      padding: 0 14px;
-      font-weight: 600;
+    .pill-btn {
+      padding: 0 12px;
       white-space: nowrap;
     }
 
     .days {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .day-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 5);
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
     }
 
     .day-btn {
-      min-height: 42px;
-      padding: 0 6px;
-      border-radius: 12px;
-      font-weight: 600;
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border: none;
+      min-height: 38px;
+      border-radius: 10px;
+      color: var(--muted);
       font-size: 0.92rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
     }
 
     .day-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
       color: var(--text);
-      box-shadow: 0 0 0 1px var(--accent-soft);
     }
 
-    .summary {
+    .live-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
       font-size: 0.86rem;
+    }
+
+    .live-bar.visible {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .live-bar strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .live-timer {
       color: var(--muted);
-      margin: 0 2px 10px;
-      transition: opacity 0.2s ease;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-size: 0.8rem;
     }
 
     .swipe-stage {
-      position: relative;
       overflow: hidden;
       touch-action: pan-y;
     }
@@ -158,7 +194,7 @@
       flex-direction: column;
       gap: 10px;
       will-change: transform, opacity;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
 
     .lessons.dragging {
@@ -166,24 +202,24 @@
     }
 
     .lessons.exit-left {
-      transform: translateX(-30%) scale(0.98);
+      transform: translateX(-24%);
       opacity: 0;
     }
 
     .lessons.exit-right {
-      transform: translateX(30%) scale(0.98);
+      transform: translateX(24%);
       opacity: 0;
     }
 
     .lessons.enter-from-right {
       transition: none;
-      transform: translateX(26%) scale(0.98);
+      transform: translateX(24%);
       opacity: 0;
     }
 
     .lessons.enter-from-left {
       transition: none;
-      transform: translateX(-26%) scale(0.98);
+      transform: translateX(-24%);
       opacity: 0;
     }
 
@@ -198,52 +234,55 @@
       }
     }
 
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
       display: grid;
-      grid-template-columns: 64px 1fr;
+      grid-template-columns: 58px 1fr;
       gap: 12px;
       align-items: start;
-      animation: cardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--i, 0) * 45ms);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 40ms);
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    .card.next {
+    .card.now {
       border-color: var(--accent);
-      background: linear-gradient(180deg, var(--accent-soft), var(--surface) 58%);
+      background: linear-gradient(180deg, var(--accent-soft), var(--surface) 75%);
     }
 
-    .time-col {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding-top: 2px;
+    .card.next {
+      border-color: rgba(34, 197, 94, 0.55);
     }
 
     .time-start {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
     .time-end {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
+      margin-top: 2px;
     }
 
     .subject {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .meta {
-      font-size: 0.88rem;
+    .teacher {
+      font-size: 0.86rem;
       color: var(--muted);
       margin-bottom: 10px;
     }
@@ -255,60 +294,147 @@
     }
 
     .tag {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
-      border: 1px solid transparent;
     }
 
     .tag.type-Лекція {
       background: rgba(59, 130, 246, 0.16);
       color: #60a5fa;
-      border-color: rgba(59, 130, 246, 0.35);
     }
 
     .tag.type-Практична {
       background: rgba(16, 185, 129, 0.16);
       color: #34d399;
-      border-color: rgba(16, 185, 129, 0.35);
     }
 
     .tag.type-Лабораторна {
       background: rgba(245, 158, 11, 0.16);
       color: #fbbf24;
-      border-color: rgba(245, 158, 11, 0.35);
     }
 
     .tag.room {
       background: var(--surface-2);
       color: var(--text);
-      border-color: var(--border);
     }
 
-    .tag.next {
-      background: var(--accent-soft);
-      color: #4ade80;
-      border-color: var(--accent);
+    .tag.state {
+      background: var(--accent);
+      color: #06210f;
     }
 
     body.light .tag.type-Лекція { color: #1d4ed8; }
     body.light .tag.type-Практична { color: #047857; }
     body.light .tag.type-Лабораторна { color: #b45309; }
-    body.light .tag.next { color: #15803d; }
+    body.light .tag.state { color: #ffffff; }
 
     .empty {
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: 16px;
-      padding: 24px 16px;
+      padding: 28px 16px;
       text-align: center;
       color: var(--muted);
       animation: cardIn 0.25s ease both;
     }
 
+    .footer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .footer-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .footer-btn {
+      background: var(--accent);
+      color: #06210f;
+      border-color: var(--accent);
+    }
+
+    body.light .footer-btn {
+      color: #ffffff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 320px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .modal h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .modal p {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .modal img {
+      width: 196px;
+      height: 196px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 8px;
+      margin-bottom: 14px;
+    }
+
+    .modal-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-copy {
+      background: var(--accent);
+      color: #06210f;
+      border-color: var(--accent);
+    }
+
+    body.light .modal-copy {
+      color: #ffffff;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      body, select, button, .lessons, .card, .empty, .summary {
+      body, select, button, .day-indicator, .lessons, .card, .empty, .live-bar {
         transition: none;
         animation: none;
       }
@@ -317,89 +443,140 @@
 </head>
 <body>
   <div class="app">
-    <div class="topbar">
-      <div class="title-wrap">
-        <h1 id="title">Розклад — КІ-11.1</h1>
-        <div class="subtitle">НЛТУУ · Комп’ютерна інженерія</div>
+    <header class="header">
+      <div>
+        <h1 id="title">КІ-11.1</h1>
+        <div class="header-meta" id="subtitle">НЛТУУ · Сьогодні</div>
       </div>
-      <button id="themeBtn" class="icon-btn" type="button">Тема</button>
+      <div class="header-actions">
+        <select id="groupSelect" aria-label="Вибір групи">
+          <option value="КІ-11.1">КІ-11.1</option>
+          <option value="КІ-11.2">КІ-11.2</option>
+          <option value="КІ-12">КІ-12</option>
+        </select>
+        <button id="weekBtn" class="pill-btn" type="button">Чисельник</button>
+        <button id="themeBtn" class="pill-btn" type="button">Тема</button>
+      </div>
+    </header>
+
+    <div class="live-bar" id="liveBar">
+      <div id="liveText"></div>
+      <div class="live-timer" id="liveTimer"></div>
     </div>
 
-    <div class="toolbar">
-      <select id="groupSelect" aria-label="Вибір групи">
-        <option value="КІ-11.1">Група: КІ-11.1</option>
-        <option value="КІ-11.2">Група: КІ-11.2</option>
-        <option value="КІ-12">Група: КІ-12</option>
-      </select>
-      <button id="todayBtn" class="icon-btn" type="button">Сьогодні</button>
-    </div>
-
-    <div class="days" id="daysBar"></div>
-    <div class="summary" id="summaryText"></div>
+    <nav class="days" id="daysBar" aria-label="Дні тижня">
+      <div class="day-indicator" id="dayIndicator"></div>
+    </nav>
 
     <div class="swipe-stage" id="swipeStage">
       <div class="lessons" id="lessonsList"></div>
     </div>
+
+    <div class="footer-actions">
+      <a class="footer-link" href="https://docs.google.com/spreadsheets/d/1xu56-lkHNBehNmeJ77FXA9XO0DeiyTr5jHkKZvFc2Rg/edit?gid=1178437768#gid=1178437768" target="_blank" rel="noopener">
+        Таблиця
+      </a>
+      <button class="footer-btn" id="shareBtn" type="button">QR / Поділитись</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal">
+      <h2>Розклад КІ</h2>
+      <p>Відскануй або скопіюй посилання</p>
+      <img id="qrImg" alt="QR-код розкладу" />
+      <div class="modal-row">
+        <button class="modal-copy" id="copyBtn" type="button">Копіювати</button>
+        <button id="closeModalBtn" type="button">Закрити</button>
+      </div>
+    </div>
   </div>
 
   <script>
+    const SEMESTER_START = "2026-09-07";
     const DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт"];
 
     const SCHEDULE = {
       "КІ-11.1": {
         "Пн": [
-          { start: "10:20", end: "11:40", subject: "Алгебра та геометрія", room: "а.805 к.1", building: "Стікляшка", teacher: "Горбачевський І.Я.", type: "Практична" },
-          { start: "12:10", end: "13:30", subject: "Дискретна математика", room: "а.6", building: "Адмінка", teacher: "Капран І.Д.", type: "Лекція" },
-          { start: "14:30", end: "15:50", subject: "Алгебра та геометрія", room: "а.56", building: "Адмінка", teacher: "Думанський О.І.", type: "Лекція" },
-          { start: "16:20", end: "17:40", subject: "Алгоритмізація та програмування", room: "а.50", building: "Адмінка", teacher: "Іванець І.", type: "Лабораторна" }
+          { start: "10:20", end: "11:40", w: "all", subject: "Алгебра та геометрія", room: "а.805 к.1", building: "Стікляшка", teacher: "Горбачевський І.Я.", type: "Практична" },
+          { start: "12:10", end: "13:30", w: "all", subject: "Дискретна математика", room: "а.6", building: "Адмінка", teacher: "Капран І.Д.", type: "Лекція" },
+          { start: "14:30", end: "15:50", w: "den", subject: "Алгебра та геометрія", room: "а.56", building: "Адмінка", teacher: "Думанський О.І.", type: "Лекція" },
+          { start: "16:20", end: "17:40", w: "all", subject: "Алгоритмізація та програмування", room: "а.50", building: "Адмінка", teacher: "Іванець І.", type: "Лабораторна" }
         ],
         "Вт": [
-          { start: "10:20", end: "11:40", subject: "Архітектура комп'ютерів", room: "а.201", building: "Адмінка", teacher: "Шевчук В.М.", type: "Лекція" },
-          { start: "12:10", end: "13:30", subject: "Алгоритмізація та програмування", room: "а.112", building: "Адмінка", teacher: "Мельник О.П.", type: "Практична" }
+          { start: "10:20", end: "11:40", w: "all", subject: "Архітектура комп'ютерів", room: "а.201", building: "Адмінка", teacher: "Шевчук В.М.", type: "Лекція" },
+          { start: "12:10", end: "13:30", w: "all", subject: "Алгоритмізація та програмування", room: "а.112", building: "Адмінка", teacher: "Мельник О.П.", type: "Практична" }
         ],
         "Ср": [
-          { start: "08:30", end: "09:50", subject: "Операційні системи", room: "а.204", building: "Адмінка", teacher: "Бондар М.В.", type: "Лекція" },
-          { start: "10:20", end: "11:40", subject: "Операційні системи", room: "а.115", building: "Адмінка", teacher: "Бондар М.В.", type: "Лабораторна" }
+          { start: "08:30", end: "09:50", w: "all", subject: "Операційні системи", room: "а.204", building: "Адмінка", teacher: "Бондар М.В.", type: "Лекція" },
+          { start: "10:20", end: "11:40", w: "all", subject: "Операційні системи", room: "а.115", building: "Адмінка", teacher: "Бондар М.В.", type: "Лабораторна" }
         ],
         "Чт": [
-          { start: "12:10", end: "13:30", subject: "Бази даних", room: "а.108", building: "Адмінка", teacher: "Савченко І.Р.", type: "Лекція" },
-          { start: "14:30", end: "15:50", subject: "Бази даних", room: "а.112", building: "Адмінка", teacher: "Савченко І.Р.", type: "Лабораторна" }
+          { start: "12:10", end: "13:30", w: "all", subject: "Бази даних", room: "а.108", building: "Адмінка", teacher: "Савченко І.Р.", type: "Лекція" },
+          { start: "14:30", end: "15:50", w: "all", subject: "Бази даних", room: "а.112", building: "Адмінка", teacher: "Савченко І.Р.", type: "Лабораторна" }
         ],
         "Пт": [
-          { start: "08:30", end: "09:50", subject: "Іноземна мова", room: "а.402", building: "Стікляшка", teacher: "Поліщук Н.А.", type: "Практична" }
+          { start: "08:30", end: "09:50", w: "all", subject: "Іноземна мова", room: "а.402", building: "Стікляшка", teacher: "Поліщук Н.А.", type: "Практична" }
         ]
       },
       "КІ-11.2": {
         "Пн": [
-          { start: "10:20", end: "11:40", subject: "Алгебра та геометрія", room: "а.805 к.1", building: "Стікляшка", teacher: "Горбачевський І.Я.", type: "Практична" },
-          { start: "12:10", end: "13:30", subject: "Дискретна математика", room: "а.6", building: "Адмінка", teacher: "Капран І.Д.", type: "Лекція" },
-          { start: "14:30", end: "15:50", subject: "Алгебра та геометрія", room: "а.56", building: "Адмінка", teacher: "Думанський О.І.", type: "Лекція" },
-          { start: "16:20", end: "17:40", subject: "Алгоритмізація та програмування", room: "а.50", building: "Адмінка", teacher: "Іванець І.", type: "Лабораторна" }
+          { start: "10:20", end: "11:40", w: "all", subject: "Алгебра та геометрія", room: "а.805 к.1", building: "Стікляшка", teacher: "Горбачевський І.Я.", type: "Практична" },
+          { start: "12:10", end: "13:30", w: "all", subject: "Дискретна математика", room: "а.6", building: "Адмінка", teacher: "Капран І.Д.", type: "Лекція" },
+          { start: "14:30", end: "15:50", w: "den", subject: "Алгебра та геометрія", room: "а.56", building: "Адмінка", teacher: "Думанський О.І.", type: "Лекція" },
+          { start: "16:20", end: "17:40", w: "all", subject: "Алгоритмізація та програмування", room: "а.50", building: "Адмінка", teacher: "Іванець І.", type: "Лабораторна" }
         ],
         "Вт": [
-          { start: "08:30", end: "09:50", subject: "Дискретна математика", room: "а.305", building: "Адмінка", teacher: "Ткаченко Р.О.", type: "Практична" }
+          { start: "08:30", end: "09:50", w: "all", subject: "Математичний аналіз", room: "а.805 к.1", building: "Стікляшка", teacher: "Сепик Ю.А.", type: "Практична" },
+          { start: "10:20", end: "11:40", w: "all", subject: "Математичний аналіз", room: "а.В к.1", building: "Стікляшка", teacher: "Сепик Ю.А.", type: "Лекція" }
         ],
         "Ср": [
-          { start: "10:20", end: "11:40", subject: "Операційні системи", room: "а.204", building: "Адмінка", teacher: "Бондар М.В.", type: "Лекція" }
+          { start: "10:20", end: "11:40", w: "all", subject: "Алгоритмізація та програмування", room: "а.56", building: "Адмінка", teacher: "Самотій Т.С.", type: "Лекція" },
+          { start: "12:10", end: "13:30", w: "all", subject: "Фізика", room: "а.В к.1", building: "Стікляшка", teacher: "Салапак В.М.", type: "Лекція" },
+          { start: "14:30", end: "15:50", w: "num", subject: "Адаптаційний курс", room: "конф. зал к.1", building: "Стікляшка", teacher: "", type: "Лекція" },
+          { start: "16:20", end: "17:40", w: "all", subject: "Іноземна мова (англійська)", room: "а.713 к.1", building: "Стікляшка", teacher: "Клонцак О.І.", type: "Практична" }
         ],
         "Чт": [
-          { start: "10:20", end: "11:40", subject: "Бази даних", room: "а.108", building: "Адмінка", teacher: "Савченко І.Р.", type: "Практична" }
+          { start: "12:10", end: "13:30", w: "all", subject: "Комп'ютерна графіка", room: "а.53", building: "Адмінка", teacher: "Флуд Л.О.", type: "Лабораторна" }
         ],
-        "Пт": []
+        "Пт": [
+          { start: "08:30", end: "09:50", w: "den", subject: "Комп'ютерна графіка", room: "а.56", building: "Адмінка", teacher: "Сторожук О.Л.", type: "Лекція" },
+          { start: "10:20", end: "11:40", w: "all", subject: "Дискретна математика", room: "а.1", building: "Адмінка", teacher: "Габа О.О.", type: "Лабораторна" },
+          { start: "12:10", end: "13:30", w: "all", subject: "Фізика", room: "а.808 к.1", building: "Стікляшка", teacher: "Кобринович М.С.", type: "Лабораторна" }
+        ]
       },
       "КІ-12": {
         "Пн": [
-          { start: "10:20", end: "11:40", subject: "Вступ до спеціальності", room: "а.101", building: "Адмінка", teacher: "Шевчук В.М.", type: "Лекція" }
+          { start: "10:20", end: "11:40", w: "all", subject: "Вступ до спеціальності", room: "а.101", building: "Адмінка", teacher: "Шевчук В.М.", type: "Лекція" }
         ],
         "Вт": [
-          { start: "12:10", end: "13:30", subject: "Математичний аналіз", room: "а.301", building: "Адмінка", teacher: "Ткаченко Р.О.", type: "Практична" }
+          { start: "12:10", end: "13:30", w: "all", subject: "Математичний аналіз", room: "а.301", building: "Адмінка", teacher: "Ткаченко Р.О.", type: "Практична" }
         ],
         "Ср": [],
         "Чт": [
-          { start: "08:30", end: "09:50", subject: "Основи програмування", room: "а.110", building: "Адмінка", teacher: "Мельник О.П.", type: "Лабораторна" }
+          { start: "08:30", end: "09:50", w: "all", subject: "Основи програмування", room: "а.110", building: "Адмінка", teacher: "Мельник О.П.", type: "Лабораторна" }
         ],
         "Пт": []
       }
+    };
+
+    const toMin = (t) => {
+      const [h, m] = t.split(":").map(Number);
+      return h * 60 + m;
+    };
+
+    const fmtMin = (m) => {
+      if (m < 60) return `${m} хв`;
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      return r ? `${h} год ${r} хв` : `${h} год`;
+    };
+
+    const getAutoWeek = (date = new Date()) => {
+      const start = new Date(`${SEMESTER_START}T00:00:00`);
+      const weeks = Math.floor((date - start) / (7 * 24 * 60 * 60 * 1000));
+      return Math.abs(weeks) % 2 === 0 ? "num" : "den";
     };
 
     const getTodayDay = () => {
@@ -410,17 +587,23 @@
     const state = {
       group: localStorage.getItem("ki_group") || "КІ-11.1",
       day: getTodayDay(),
+      week: getAutoWeek(),
+      autoWeek: true,
       light: localStorage.getItem("ki_light") === "1"
     };
 
     const titleEl = document.getElementById("title");
+    const subtitleEl = document.getElementById("subtitle");
     const groupSelect = document.getElementById("groupSelect");
+    const weekBtn = document.getElementById("weekBtn");
+    const themeBtn = document.getElementById("themeBtn");
     const daysBar = document.getElementById("daysBar");
-    const summaryText = document.getElementById("summaryText");
+    const dayIndicator = document.getElementById("dayIndicator");
+    const liveBar = document.getElementById("liveBar");
+    const liveText = document.getElementById("liveText");
+    const liveTimer = document.getElementById("liveTimer");
     const swipeStage = document.getElementById("swipeStage");
     const lessonsList = document.getElementById("lessonsList");
-    const themeBtn = document.getElementById("themeBtn");
-    const todayBtn = document.getElementById("todayBtn");
 
     function applyTheme() {
       document.body.classList.toggle("light", state.light);
@@ -428,66 +611,92 @@
       themeBtn.textContent = state.light ? "Темна" : "Світла";
     }
 
-    function toMinutes(timeStr) {
-      const [h, m] = timeStr.split(":").map(Number);
-      return h * 60 + m;
-    }
-
-    function findNextIndex(lessons) {
-      if (state.day !== getTodayDay()) return -1;
-      const now = new Date();
-      const nowMin = now.getHours() * 60 + now.getMinutes();
-      return lessons.findIndex(l => toMinutes(l.end) > nowMin);
-    }
-
     function renderDays() {
-      daysBar.innerHTML = "";
-      DAYS.forEach(day => {
+      const activeIdx = DAYS.indexOf(state.day);
+      dayIndicator.style.transform = `translateX(${activeIdx * 100}%)`;
+
+      [...daysBar.querySelectorAll(".day-btn")].forEach((b) => b.remove());
+      DAYS.forEach((day, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "day-btn" + (day === state.day ? " active" : "");
+        btn.className = "day-btn" + (idx === activeIdx ? " active" : "");
         btn.textContent = day;
         btn.onclick = () => {
-          const oldIdx = DAYS.indexOf(state.day);
-          const newIdx = DAYS.indexOf(day);
-          if (oldIdx === newIdx) return;
-          switchDayAnimated(day, newIdx > oldIdx ? -1 : 1);
+          if (day === state.day) return;
+          switchDay(day, idx > activeIdx ? -1 : 1);
         };
         daysBar.appendChild(btn);
       });
     }
 
     function renderContent() {
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const today = getTodayDay();
+      const isToday = state.day === today && state.week === getAutoWeek(now);
+
       groupSelect.value = state.group;
-      titleEl.textContent = `Розклад — ${state.group}`;
+      titleEl.textContent = state.group;
+      weekBtn.textContent = state.week === "num" ? "Чисельник" : "Знаменник";
+
+      const lessons = (SCHEDULE[state.group]?.[state.day] || [])
+        .filter((l) => l.w === "all" || l.w === state.week);
+
+      const timeRange = lessons.length
+        ? `${lessons.length} пар · ${lessons[0].start}–${lessons[lessons.length - 1].end}`
+        : "Пар немає";
+      subtitleEl.textContent = `НЛТУУ · ${isToday ? "Сьогодні" : state.day} · ${timeRange}`;
+
       renderDays();
 
-      const lessons = SCHEDULE[state.group]?.[state.day] || [];
-      const nextIdx = findNextIndex(lessons);
+      let nowIdx = -1;
+      let nextIdx = -1;
+      liveBar.classList.remove("visible");
+
+      if (isToday && lessons.length) {
+        lessons.forEach((l, i) => {
+          const s = toMin(l.start);
+          const e = toMin(l.end);
+          if (nowMin >= s && nowMin < e) {
+            nowIdx = i;
+            liveText.innerHTML = `<strong>Зараз:</strong> ${l.subject} · ${l.room}`;
+            liveTimer.textContent = `до кінця ${fmtMin(e - nowMin)}`;
+            liveBar.classList.add("visible");
+          } else if (nowMin < s && nextIdx === -1) {
+            nextIdx = i;
+          }
+        });
+
+        if (nowIdx === -1 && nextIdx !== -1) {
+          const nl = lessons[nextIdx];
+          liveText.innerHTML = `<strong>Наступна:</strong> ${nl.subject} · ${nl.room}`;
+          liveTimer.textContent = `через ${fmtMin(toMin(nl.start) - nowMin)}`;
+          liveBar.classList.add("visible");
+        }
+      }
 
       if (!lessons.length) {
-        summaryText.textContent = `${state.day} · пар немає`;
         lessonsList.innerHTML = `<div class="empty">На цей день занять немає.</div>`;
         return;
       }
 
-      summaryText.textContent = `${state.day} · ${lessons.length} пар · з ${lessons[0].start} до ${lessons[lessons.length - 1].end}`;
-
       lessonsList.innerHTML = lessons.map((l, i) => {
-        const isNext = i === nextIdx;
+        const isNow = i === nowIdx;
+        const isNext = nowIdx === -1 && i === nextIdx;
         return `
-          <article class="card ${isNext ? "next" : ""}" style="--i:${i}">
-            <div class="time-col">
-              <span class="time-start">${l.start}</span>
-              <span class="time-end">${l.end}</span>
+          <article class="card ${isNow ? "now" : ""} ${isNext ? "next" : ""}" style="--i:${i}">
+            <div>
+              <div class="time-start">${l.start}</div>
+              <div class="time-end">${l.end}</div>
             </div>
             <div>
               <div class="subject">${l.subject}</div>
-              <div class="meta">${l.room} · ${l.teacher}</div>
+              <div class="teacher">${l.teacher || "—"}</div>
               <div class="tags">
                 <span class="tag type-${l.type}">${l.type}</span>
-                <span class="tag room">${l.building}</span>
-                ${isNext ? `<span class="tag next">Наступна</span>` : ""}
+                <span class="tag room">${l.room} · ${l.building}</span>
+                ${isNow ? `<span class="tag state">Зараз</span>` : ""}
+                ${isNext ? `<span class="tag state">Наступна</span>` : ""}
               </div>
             </div>
           </article>
@@ -495,101 +704,93 @@
       }).join("");
     }
 
-    let isAnimating = false;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let animating = false;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function switchDayAnimated(nextDay, direction) {
-      if (prefersReducedMotion || isAnimating) {
+    function switchDay(nextDay, dir) {
+      if (reduced || animating) {
         state.day = nextDay;
         renderContent();
         return;
       }
-
-      isAnimating = true;
+      animating = true;
       lessonsList.classList.remove("dragging", "enter-from-left", "enter-from-right");
       lessonsList.style.transform = "";
       lessonsList.style.opacity = "";
-      lessonsList.classList.add(direction < 0 ? "exit-left" : "exit-right");
+      lessonsList.classList.add(dir < 0 ? "exit-left" : "exit-right");
 
       setTimeout(() => {
         state.day = nextDay;
         renderContent();
-
         lessonsList.classList.remove("exit-left", "exit-right");
-        lessonsList.classList.add(direction < 0 ? "enter-from-right" : "enter-from-left");
+        lessonsList.classList.add(dir < 0 ? "enter-from-right" : "enter-from-left");
         lessonsList.getBoundingClientRect();
-
         requestAnimationFrame(() => {
           lessonsList.classList.remove("enter-from-left", "enter-from-right");
-          setTimeout(() => {
-            isAnimating = false;
-          }, 300);
+          setTimeout(() => { animating = false; }, 280);
         });
-      }, 180);
+      }, 160);
     }
 
     let startX = 0;
     let startY = 0;
-    let currentDx = 0;
-    let isDragging = false;
-    let isHorizontalSwipe = false;
+    let dx = 0;
+    let dragging = false;
+    let horizontal = false;
 
     swipeStage.addEventListener("touchstart", (e) => {
-      if (isAnimating || e.touches.length !== 1) return;
+      if (animating || e.touches.length !== 1) return;
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
-      currentDx = 0;
-      isDragging = true;
-      isHorizontalSwipe = false;
+      dx = 0;
+      dragging = true;
+      horizontal = false;
       lessonsList.classList.add("dragging");
     }, { passive: true });
 
     swipeStage.addEventListener("touchmove", (e) => {
-      if (!isDragging) return;
-      const dx = e.touches[0].clientX - startX;
-      const dy = e.touches[0].clientY - startY;
+      if (!dragging) return;
+      const moveX = e.touches[0].clientX - startX;
+      const moveY = e.touches[0].clientY - startY;
 
-      if (!isHorizontalSwipe) {
-        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          isHorizontalSwipe = true;
-        } else if (Math.abs(dy) > 12) {
-          isDragging = false;
+      if (!horizontal) {
+        if (Math.abs(moveX) > 10 && Math.abs(moveX) > Math.abs(moveY) * 1.2) {
+          horizontal = true;
+        } else if (Math.abs(moveY) > 12) {
+          dragging = false;
           lessonsList.classList.remove("dragging");
           return;
         }
       }
 
-      if (isHorizontalSwipe) {
-        currentDx = dx;
+      if (horizontal) {
+        dx = moveX;
         const idx = DAYS.indexOf(state.day);
         const atEdge = (dx > 0 && idx === 0) || (dx < 0 && idx === DAYS.length - 1);
-        const dampedDx = atEdge ? dx * 0.25 : dx;
-        const opacity = Math.max(0.45, 1 - Math.abs(dampedDx) / 340);
-        lessonsList.style.transform = `translateX(${dampedDx}px)`;
-        lessonsList.style.opacity = opacity;
+        const damped = atEdge ? dx * 0.25 : dx;
+        lessonsList.style.transform = `translateX(${damped}px)`;
+        lessonsList.style.opacity = Math.max(0.45, 1 - Math.abs(damped) / 340);
       }
     }, { passive: true });
 
-    function finishSwipe() {
-      if (!isDragging) return;
-      isDragging = false;
+    function endSwipe() {
+      if (!dragging) return;
+      dragging = false;
       lessonsList.classList.remove("dragging");
-
       const idx = DAYS.indexOf(state.day);
-      const threshold = 65;
 
-      if (isHorizontalSwipe && currentDx < -threshold && idx < DAYS.length - 1) {
-        switchDayAnimated(DAYS[idx + 1], -1);
-      } else if (isHorizontalSwipe && currentDx > threshold && idx > 0) {
-        switchDayAnimated(DAYS[idx - 1], 1);
+      if (horizontal && dx < -60 && idx < DAYS.length - 1) {
+        switchDay(DAYS[idx + 1], -1);
+      } else if (horizontal && dx > 60 && idx > 0) {
+        switchDay(DAYS[idx - 1], 1);
       } else {
         lessonsList.style.transform = "";
         lessonsList.style.opacity = "";
       }
     }
 
-    swipeStage.addEventListener("touchend", finishSwipe, { passive: true });
-    swipeStage.addEventListener("touchcancel", finishSwipe, { passive: true });
+    swipeStage.addEventListener("touchend", endSwipe, { passive: true });
+    swipeStage.addEventListener("touchcancel", endSwipe, { passive: true });
 
     groupSelect.onchange = () => {
       state.group = groupSelect.value;
@@ -597,12 +798,10 @@
       renderContent();
     };
 
-    todayBtn.onclick = () => {
-      const today = getTodayDay();
-      const oldIdx = DAYS.indexOf(state.day);
-      const newIdx = DAYS.indexOf(today);
-      if (oldIdx === newIdx) return;
-      switchDayAnimated(today, newIdx > oldIdx ? -1 : 1);
+    weekBtn.onclick = () => {
+      state.autoWeek = false;
+      state.week = state.week === "num" ? "den" : "num";
+      renderContent();
     };
 
     themeBtn.onclick = () => {
@@ -610,8 +809,31 @@
       applyTheme();
     };
 
+    const shareBtn = document.getElementById("shareBtn");
+    const shareModal = document.getElementById("shareModal");
+    const qrImg = document.getElementById("qrImg");
+    const copyBtn = document.getElementById("copyBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    shareBtn.onclick = () => {
+      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(location.href);
+      shareModal.classList.add("open");
+    };
+    closeModalBtn.onclick = () => shareModal.classList.remove("open");
+    shareModal.onclick = (e) => { if (e.target === shareModal) shareModal.classList.remove("open"); };
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        copyBtn.textContent = "Готово";
+        setTimeout(() => { copyBtn.textContent = "Копіювати"; }, 1600);
+      } catch {
+        prompt("Скопіюй посилання:", location.href);
+      }
+    };
+
     applyTheme();
     renderContent();
+    setInterval(renderContent, 30000);
   </script>
 </body>
 </html>
