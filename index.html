@@ -7,374 +7,344 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta name="theme-color" content="#0b0e13">
+  <meta name="theme-color" content="#111215">
   <style>
     :root {
-      --bg: #0b0e13;
-      --surface: #131822;
-      --surface-2: #1a2230;
-      --text: #f3f6fa;
-      --muted: #8e9bb0;
-      --border: #253044;
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.14);
+      --bg: #111215;
+      --surface: #181a1f;
+      --surface-2: #22252c;
+      --ink: #f4f4f6;
+      --muted: #9a9ea8;
+      --line: rgba(244, 244, 246, 0.12);
+      --accent: #e5533d;
+      --accent-ink: #ffffff;
     }
 
-    body[data-theme="amoled"] {
+    body[data-theme="paper"] {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #ece8df;
+      --ink: #161618;
+      --muted: #5d6069;
+      --line: rgba(22, 22, 24, 0.14);
+      --accent: #1d4ed8;
+      --accent-ink: #ffffff;
+    }
+
+    body[data-theme="void"] {
       --bg: #000000;
-      --surface: #0b0d10;
-      --surface-2: #14181f;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #1e293b;
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.16);
-    }
-
-    body[data-theme="light"] {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-2: #eef2f7;
-      --text: #0f172a;
-      --muted: #556275;
-      --border: #dce3ec;
-      --accent: #16a34a;
-      --accent-soft: rgba(22, 163, 74, 0.11);
-    }
-
-    body[data-theme="contrast"] {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --surface-2: #e2e8f0;
-      --text: #000000;
-      --muted: #1e293b;
-      --border: #000000;
-      --accent: #15803d;
-      --accent-soft: rgba(21, 128, 61, 0.14);
+      --surface: #090a0c;
+      --surface-2: #14161a;
+      --ink: #ffffff;
+      --muted: #8b909a;
+      --line: rgba(255, 255, 255, 0.16);
+      --accent: #f59e0b;
+      --accent-ink: #000000;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
-      line-height: 1.35;
+      color: var(--ink);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
       overflow-x: hidden;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .app { max-width: 520px; margin: 0 auto; }
+    .app { max-width: 540px; margin: 0 auto; }
 
-    .header {
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .header h1 { margin: 0; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
-
-    .header-meta {
-      font-size: 0.82rem;
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-title {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-top: 5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    select, button, input {
-      font-family: inherit;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      min-height: 38px;
-    }
-
-    button { cursor: pointer; transition: transform 0.12s ease, border-color 0.18s ease; }
-    button:active { transform: scale(0.97); }
-
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      min-height: 40px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
+    .nltu-logo {
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+    .nltu-logo svg { width: 20px; height: 20px; }
+
+    button, select, input {
+      font: inherit;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
     }
 
-    .pill-btn { padding: 0 11px; white-space: nowrap; font-size: 0.82rem; }
+    button { cursor: pointer; transition: transform 0.12s ease, opacity 0.15s ease; }
+    button:active { transform: scale(0.97); opacity: 0.8; }
 
-    .status-row {
+    .meta-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
+      gap: 10px;
+      padding: 10px 0 14px;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 10px;
-      padding: 0 2px;
     }
-
-    .sync-btn { min-height: 28px; padding: 0 10px; border-radius: 8px; font-size: 0.78rem; }
+    .meta-strip button { min-height: 28px; padding: 0 10px; font-size: 0.76rem; }
 
     .days {
-      position: relative;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 4px;
-      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
     }
-
-    .day-indicator {
-      position: absolute;
-      top: 4px; bottom: 4px; left: 4px;
-      width: calc((100% - 8px) / 5);
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-
     .day-btn {
-      position: relative; z-index: 1; background: transparent; border: none;
-      min-height: 38px; border-radius: 10px; color: var(--muted); font-size: 0.92rem;
+      border: none; border-radius: 0; background: transparent;
+      color: var(--muted); padding: 10px 4px 12px; position: relative; font-size: 0.92rem;
     }
-    .day-btn.active { color: var(--text); }
+    .day-btn.active { color: var(--ink); }
+    .day-btn.active::after {
+      content: ""; position: absolute; left: 16%; right: 16%; bottom: -1px;
+      height: 2px; background: var(--accent);
+    }
 
-    .live-bar {
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-      border-radius: 12px; padding: 10px 13px; margin-bottom: 12px; font-size: 0.86rem;
+    .live-strip {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; margin-bottom: 14px; background: var(--surface);
+      border-left: 3px solid var(--accent); border-radius: 2px 10px 10px 2px; font-size: 0.84rem;
     }
-    .live-bar.visible { display: flex; }
-    .live-bar strong { color: var(--accent); }
-    .live-timer { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.8rem; }
+    .live-strip.visible { display: flex; }
+    .live-tag { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; margin-right: 6px; }
 
     .swipe-stage { overflow: hidden; touch-action: pan-y; }
     .lessons {
-      display: flex; flex-direction: column; gap: 10px;
+      display: flex; flex-direction: column;
       transform: translateX(0); opacity: 1;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+      transition: transform 0.2s ease, opacity 0.18s ease;
     }
     .lessons.dragging { transition: none; }
-    .lessons.prep-right { transition: none; transform: translateX(28px); opacity: 0; }
-    .lessons.prep-left { transition: none; transform: translateX(-28px); opacity: 0; }
+    .lessons.prep-right { transition: none; transform: translateX(24px); opacity: 0; }
+    .lessons.prep-left { transition: none; transform: translateX(-24px); opacity: 0; }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; align-items: start;
+    .lesson {
+      display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px;
+      padding: 16px 4px; border-bottom: 1px solid var(--line);
     }
-    .card > div:last-child { min-width: 0; }
-    .card.now { border-color: var(--accent); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 75%); }
-    .card.next { border-color: rgba(34, 197, 94, 0.55); }
-
-    .time-start { font-size: 1.02rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .time-end { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
-    .subject { font-size: 1.02rem; font-weight: 700; margin-bottom: 3px; overflow-wrap: anywhere; }
-
-    .teacher-btn {
-      display: inline-flex; background: transparent; border: none; padding: 0; min-height: 0;
-      font-size: 0.86rem; font-weight: 500; color: var(--muted); margin-bottom: 8px; max-width: 100%;
+    .lesson.now { background: linear-gradient(90deg, rgba(229, 83, 61, 0.08), transparent 65%); }
+    .lesson-body { min-width: 0; }
+    .time-main { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.98rem; }
+    .time-sub { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+    .lesson-title { font-size: 1.04rem; font-weight: 700; overflow-wrap: anywhere; }
+    .teacher-link {
+      border: none; padding: 0; min-height: 0; margin: 4px 0 10px;
+      font-size: 0.84rem; font-weight: 500; color: var(--muted); display: block; text-align: left;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .teacher-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-    .note-box {
-      font-size: 0.8rem; color: var(--text); background: var(--surface-2);
-      border-radius: 8px; padding: 6px 9px; margin-bottom: 8px; overflow-wrap: anywhere;
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); color: var(--ink); max-width: 100%;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
+    .pill.accent { background: var(--accent); color: var(--accent-ink); }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-    .tag { font-size: 0.76rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; max-width: 100%; }
-    .tag.type-Лекція { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
-    .tag.type-Практична { background: rgba(16, 185, 129, 0.16); color: #34d399; }
-    .tag.type-Лабораторна { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-    .tag.room { background: var(--surface-2); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .tag.state { background: var(--accent); color: #06210f; }
-
-    body[data-theme="light"] .tag.type-Лекція, body[data-theme="contrast"] .tag.type-Лекція { color: #1d4ed8; }
-    body[data-theme="light"] .tag.type-Практична, body[data-theme="contrast"] .tag.type-Практична { color: #047857; }
-    body[data-theme="light"] .tag.type-Лабораторна, body[data-theme="contrast"] .tag.type-Лабораторна { color: #b45309; }
-    body[data-theme="light"] .tag.state, body[data-theme="contrast"] .tag.state { color: #ffffff; }
-
-    .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; padding: 28px 16px; text-align: center; color: var(--muted); }
-
-    .footer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
-    .footer-link {
-      display: flex; align-items: center; justify-content: center; min-height: 44px;
-      border-radius: 12px; text-decoration: none; font-size: 0.9rem; font-weight: 600;
-      color: var(--text); background: var(--surface); border: 1px solid var(--border);
+    .footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    .footer a, .footer button {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 44px; text-decoration: none; border-radius: 12px;
     }
-    .footer-btn { background: var(--accent); color: #06210f; border-color: var(--accent); }
-    body[data-theme="light"] .footer-btn, body[data-theme="contrast"] .footer-btn { color: #ffffff; }
+    .footer .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
-    /* Drawer */
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58);
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 60;
+    /* Бокове меню */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(5, 7, 11, 0.62);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none; transition: opacity 0.24s ease; z-index: 40;
     }
-    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
 
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: min(86vw, 340px);
-      background: var(--surface); border-right: 1px solid var(--border);
-      padding: calc(16px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
-      transform: translateX(-100%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow-y: auto; z-index: 61; display: flex; flex-direction: column; gap: 14px;
+      position: fixed; top: 10px; left: 10px; bottom: 10px; width: min(88vw, 344px);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line); border-radius: 24px;
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transform: translateX(calc(-100% - 20px));
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto; z-index: 41; display: flex; flex-direction: column; gap: 12px;
     }
     .drawer.open { transform: translateX(0); }
 
-    .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .drawer-head h2 { margin: 0; font-size: 1.05rem; }
-
-    .drawer-section { display: flex; flex-direction: column; gap: 8px; }
-    .drawer-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-
-    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { min-height: 32px; padding: 0 10px; border-radius: 999px; font-size: 0.78rem; }
-    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
-
-    .search-input { width: 100%; padding: 0 12px; font-weight: 500; }
-
-    .drawer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .drawer-stats {
-      background: var(--surface-2); border-radius: 12px; padding: 10px 12px;
-      font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px;
+    .drawer-hero {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px;
+      padding: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    }
+    .drawer-hero-main { display: flex; gap: 10px; min-width: 0; }
+    .drawer-hero-title { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .drawer-hero-live {
+      font-size: 0.78rem; color: var(--muted); margin-top: 4px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .drawer-close {
+      width: 34px; height: 34px; min-height: 34px; padding: 0; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; background: var(--surface);
     }
 
-    .modal-backdrop {
+    .drawer-quick-themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .quick-theme-btn { min-height: 34px; padding: 0 8px; border-radius: 10px; font-size: 0.78rem; background: var(--surface-2); }
+    .quick-theme-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    .drawer-field { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 10px; }
+    .drawer-field span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .drawer select { width: 100%; background: var(--surface-2); border-radius: 12px; min-height: 38px; }
+
+    .drawer-sep { height: 1px; background: var(--line); margin: 2px 0; }
+    .drawer-cache-btn {
+      width: 100%; min-height: 42px; border-radius: 12px; background: var(--surface-2);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    .modal-bg {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 70;
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
-    .modal h2 { margin: 0 0 6px; font-size: 1.1rem; }
-    .modal p { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; }
-    .modal-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; font-size: 0.86rem; }
-    .modal-item { background: var(--surface-2); padding: 9px 11px; border-radius: 10px; }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .modal-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; font-size: 0.84rem; }
+    .box { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="app">
-    <header class="header">
-      <div class="header-left">
-        <button id="menuBtn" class="icon-btn" type="button" aria-label="Меню">☰</button>
-        <h1 id="title">КІ-11.1</h1>
+    <header class="topbar">
+      <div class="brand">
+        <button id="menuBtn" type="button" aria-label="Меню">☰</button>
+        <span class="nltu-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4Z"/>
+            <path d="M12 8v8M9 11l3 2 3-2"/>
+          </svg>
+        </span>
+        <div style="min-width:0;">
+          <h1 class="brand-title" id="title">КІ-11.1</h1>
+          <div class="brand-sub" id="subtitle">НЛТУУ · Сьогодні</div>
+        </div>
       </div>
-      <button id="weekBtn" class="pill-btn" type="button">Чисельник</button>
+      <button id="weekBtn" type="button">Чисельник</button>
     </header>
-    <div class="header-meta" id="subtitle">НЛТУУ · Сьогодні</div>
 
-    <div class="status-row">
-      <span id="syncStatus">Перевірка розкладу...</span>
-      <button id="syncBtn" class="sync-btn" type="button">Оновити</button>
+    <div class="meta-strip">
+      <span id="syncStatus">Синхронізація...</span>
+      <button id="syncBtn" type="button">Оновити</button>
     </div>
 
-    <div class="live-bar" id="liveBar">
+    <div class="live-strip" id="liveStrip">
       <div id="liveText"></div>
-      <div class="live-timer" id="liveTimer"></div>
+      <span id="liveTimer" class="time-sub"></span>
     </div>
 
-    <nav class="days" id="daysBar" aria-label="Дні тижня">
-      <div class="day-indicator" id="dayIndicator"></div>
-    </nav>
+    <nav class="days" id="daysBar"></nav>
 
     <div class="swipe-stage" id="swipeStage">
       <div class="lessons" id="lessonsList"></div>
     </div>
 
-    <div class="footer-actions">
-      <a class="footer-link" href="https://docs.google.com/spreadsheets/d/1xu56-lkHNBehNmeJ77FXA9XO0DeiyTr5jHkKZvFc2Rg/edit?gid=1178437768#gid=1178437768" target="_blank" rel="noopener">
-        Оригінальна таблиця
-      </a>
-      <button class="footer-btn" id="shareBtn" type="button">Поділитись з другом</button>
+    <div class="footer">
+      <a href="https://docs.google.com/spreadsheets/d/1xu56-lkHNBehNmeJ77FXA9XO0DeiyTr5jHkKZvFc2Rg/edit?gid=1178437768#gid=1178437768" target="_blank" rel="noopener">Таблиця</a>
+      <button class="primary" id="shareBtn" type="button">Поділитись</button>
     </div>
   </div>
 
-  <!-- Бокове меню -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer" aria-label="Бокове меню">
-    <div class="drawer-head">
-      <h2>Меню · НЛТУУ</h2>
-      <button id="closeDrawerBtn" class="icon-btn" type="button" aria-label="Закрити">✕</button>
+    <div class="drawer-hero">
+      <div class="drawer-hero-main">
+        <span class="nltu-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4Z"/>
+            <path d="M12 8v8M9 11l3 2 3-2"/>
+          </svg>
+        </span>
+        <div style="min-width:0;">
+          <div class="drawer-hero-title" id="drawerGroupTitle">НЛТУУ · КІ-11.1</div>
+          <div class="drawer-hero-live" id="drawerLiveStatus">Розклад готовий</div>
+        </div>
+      </div>
+      <button id="closeDrawerBtn" class="drawer-close" type="button" aria-label="Закрити">✕</button>
     </div>
 
-    <div class="drawer-section">
-      <span class="drawer-label">Група та тема</span>
-      <div class="drawer-grid">
-        <select id="groupSelect" aria-label="Вибір групи">
-          <option value="КІ-11.1">КІ-11.1</option>
-          <option value="КІ-11.2">КІ-11.2</option>
-          <option value="КІ-12.1">КІ-12.1</option>
-          <option value="КІ-12.2">КІ-12.2</option>
-        </select>
-        <select id="themeSelect" aria-label="Тема">
-          <option value="auto">Авто</option>
-          <option value="dark">Темна</option>
-          <option value="amoled">AMOLED</option>
-          <option value="light">Світла</option>
-          <option value="contrast">Контраст</option>
-        </select>
-      </div>
-      <div class="drawer-grid">
-        <button id="todayBtn" type="button">Сьогодні / Пн</button>
-        <button id="compareBtn" type="button">Порівняти групу</button>
-      </div>
+    <div class="drawer-quick-themes" id="quickThemes">
+      <button class="quick-theme-btn" data-theme="auto" type="button">Авто</button>
+      <button class="quick-theme-btn" data-theme="editorial" type="button">Графіт</button>
+      <button class="quick-theme-btn" data-theme="void" type="button">Void</button>
     </div>
 
-    <div class="drawer-section">
-      <span class="drawer-label">Пошук і фільтр</span>
-      <input id="searchInput" class="search-input" type="search" placeholder="Предмет, викладач або ауд." />
-      <div class="filter-row" id="typeFilters">
-        <button class="chip active" data-type="all" type="button">Усі</button>
-        <button class="chip" data-type="Лекція" type="button">Лекції</button>
-        <button class="chip" data-type="Практична" type="button">Практичні</button>
-        <button class="chip" data-type="Лабораторна" type="button">Лаби</button>
-      </div>
+    <div class="drawer-sep"></div>
+
+    <div class="drawer-field">
+      <span>Група</span>
+      <select id="groupSelect">
+        <option value="КІ-11.1">КІ-11.1</option>
+        <option value="КІ-11.2">КІ-11.2</option>
+        <option value="КІ-12.1">КІ-12.1</option>
+        <option value="КІ-12.2">КІ-12.2</option>
+      </select>
     </div>
 
-    <div class="drawer-section">
-      <span class="drawer-label">Статистика тижня</span>
-      <div class="drawer-stats" id="weekStats"></div>
+    <div class="drawer-field">
+      <span>Тема</span>
+      <select id="themeSelect">
+        <option value="auto">Авто</option>
+        <option value="editorial">Графіт</option>
+        <option value="void">Void</option>
+        <option value="paper">Папір</option>
+      </select>
     </div>
 
-    <div class="drawer-section">
-      <span class="drawer-label">Дії та експорт</span>
-      <div class="drawer-grid">
-        <button id="copyDayBtn" type="button">Копія дня</button>
-        <button id="icsBtn" type="button">Експорт .ics</button>
-      </div>
-      <button id="notifyBtn" type="button">Нагадування за 10 хв: вимк.</button>
-    </div>
+    <div class="drawer-sep"></div>
 
-    <div class="drawer-section">
-      <span class="drawer-label">Кеш і збірка (v5)</span>
-      <div class="drawer-grid">
-        <button id="forceRefreshBtn" type="button">Очистити кеш</button>
-        <button id="resetPrefsBtn" type="button">Скинути</button>
-      </div>
-    </div>
+    <button id="forceRefreshBtn" class="drawer-cache-btn" type="button">
+      <span aria-hidden="true">↻</span>
+      <span>Оновити кеш</span>
+    </button>
   </aside>
 
-  <!-- Модалка викладача / порівняння -->
-  <div class="modal-backdrop" id="infoModal">
+  <div class="modal-bg" id="infoModal">
     <div class="modal">
-      <h2 id="infoTitle">Інфо</h2>
-      <p id="infoSubtitle"></p>
+      <h3 id="infoTitle" style="margin:0 0 4px;"></h3>
+      <div id="infoSub" class="time-sub"></div>
       <div class="modal-list" id="infoList"></div>
       <button id="closeInfoBtn" type="button" style="width:100%;">Закрити</button>
     </div>
@@ -384,8 +354,7 @@
     const SEMESTER_START = "2026-09-07";
     const DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт"];
     const SCHEDULE_URL = "./schedule.json";
-    const CACHE_KEY = "ki_schedule_cache_v5";
-    const NOTES_KEY = "ki_lesson_notes_v1";
+    const CACHE_KEY = "ki_schedule_cache_v7";
 
     let SCHEDULE = {
       "КІ-11.1": { "Пн": [], "Вт": [], "Ср": [], "Чт": [], "Пт": [] },
@@ -396,95 +365,78 @@
 
     const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
     const fmtMin = (m) => (m < 60 ? `${m} хв` : `${Math.floor(m / 60)} год${m % 60 ? ` ${m % 60} хв` : ""}`);
-    const escapeHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     function getScheduleContext(date = new Date()) {
       const dow = date.getDay();
       const isWeekend = dow === 0 || dow === 6;
-      const effectiveDate = new Date(date);
-      if (dow === 6) effectiveDate.setDate(date.getDate() + 2);
-      if (dow === 0) effectiveDate.setDate(date.getDate() + 1);
-      const weeks = Math.floor((effectiveDate - new Date(`${SEMESTER_START}T00:00:00`)) / (7 * 24 * 60 * 60 * 1000));
+      const eff = new Date(date);
+      if (dow === 6) eff.setDate(date.getDate() + 2);
+      if (dow === 0) eff.setDate(date.getDate() + 1);
+      const weeks = Math.floor((eff - new Date(`${SEMESTER_START}T00:00:00`)) / (7 * 24 * 60 * 60 * 1000));
       return { day: isWeekend ? "Пн" : DAYS[dow - 1], week: Math.abs(weeks) % 2 === 0 ? "num" : "den", isWeekend };
     }
 
     const ctx0 = getScheduleContext();
+    const savedGroup = localStorage.getItem("ki_group");
     const state = {
-      group: ["КІ-11.1", "КІ-11.2", "КІ-12.1", "КІ-12.2"].includes(localStorage.getItem("ki_group")) ? localStorage.getItem("ki_group") : "КІ-11.1",
+      group: ["КІ-11.1", "КІ-11.2", "КІ-12.1", "КІ-12.2"].includes(savedGroup) ? savedGroup : "КІ-11.1",
       day: ctx0.day,
       week: ctx0.week,
-      theme: localStorage.getItem("ki_theme") || "auto",
-      typeFilter: "all",
-      query: "",
-      notify: localStorage.getItem("ki_notify") === "1"
+      theme: localStorage.getItem("ki_theme") || "auto"
     };
 
-    const notes = JSON.parse(localStorage.getItem(NOTES_KEY) || "{}");
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-    const drawer = document.getElementById("drawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
     const lessonsList = document.getElementById("lessonsList");
     const swipeStage = document.getElementById("swipeStage");
 
-    function setDrawer(open) {
-      drawer.classList.toggle("open", open);
-      drawerBackdrop.classList.toggle("open", open);
+    function syncDrawerUI(liveLabel) {
+      document.getElementById("drawerGroupTitle").textContent = `НЛТУУ · ${state.group}`;
+      if (liveLabel) document.getElementById("drawerLiveStatus").textContent = liveLabel;
+      document.querySelectorAll("#quickThemes .quick-theme-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === state.theme);
+      });
     }
 
     function applyTheme() {
-      const resolved = state.theme === "auto" ? (mediaQuery.matches ? "light" : "dark") : state.theme;
+      const resolved = state.theme === "auto" ? (mq.matches ? "paper" : "editorial") : state.theme;
       document.body.dataset.theme = resolved;
       document.getElementById("themeSelect").value = state.theme;
       localStorage.setItem("ki_theme", state.theme);
-      const map = { dark: "#0b0e13", amoled: "#000000", light: "#f4f6f9", contrast: "#ffffff" };
-      if (themeMeta) themeMeta.setAttribute("content", map[resolved] || "#0b0e13");
+      const colors = { editorial: "#111215", paper: "#f6f4ef", void: "#000000" };
+      if (themeMeta) themeMeta.setAttribute("content", colors[resolved] || "#111215");
+      syncDrawerUI();
     }
 
-    function updateNotifyLabel() {
-      document.getElementById("notifyBtn").textContent = `Нагадування за 10 хв: ${state.notify ? "увімк." : "вимк."}`;
+    function setDrawer(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+      document.getElementById("backdrop").classList.toggle("open", open);
+    }
+
+    function openModal(title, sub, items) {
+      document.getElementById("infoTitle").textContent = title;
+      document.getElementById("infoSub").textContent = sub;
+      document.getElementById("infoList").innerHTML = items.length
+        ? items.map((x) => `<div class="box">${x}</div>`).join("")
+        : `<div class="box">Нічого не знайдено.</div>`;
+      document.getElementById("infoModal").classList.add("open");
     }
 
     function renderDays() {
       const bar = document.getElementById("daysBar");
-      const ind = document.getElementById("dayIndicator");
-      const idx = DAYS.indexOf(state.day);
-      ind.style.transform = `translateX(${idx * 100}%)`;
-      [...bar.querySelectorAll(".day-btn")].forEach((b) => b.remove());
+      bar.innerHTML = "";
       DAYS.forEach((day, i) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "day-btn" + (i === idx ? " active" : "");
+        btn.className = "day-btn" + (day === state.day ? " active" : "");
         btn.textContent = day;
-        btn.onclick = () => { if (day !== state.day) switchDay(day, i > idx ? -1 : 1); };
+        btn.onclick = () => {
+          const cur = DAYS.indexOf(state.day);
+          if (day !== state.day) switchDay(day, i > cur ? -1 : 1);
+        };
         bar.appendChild(btn);
       });
-    }
-
-    function renderWeekStats() {
-      const counts = { Лекція: 0, Практична: 0, Лабораторна: 0, total: 0 };
-      DAYS.forEach((d) => {
-        (SCHEDULE[state.group]?.[d] || [])
-          .filter((l) => l.w === "all" || l.w === state.week)
-          .forEach((l) => {
-            counts.total += 1;
-            if (counts[l.type] !== undefined) counts[l.type] += 1;
-          });
-      });
-      document.getElementById("weekStats").innerHTML = `
-        <div>Усього за тиждень: <strong>${counts.total}</strong> пар</div>
-        <div>Лекцій: ${counts.Лекція} · Практичних: ${counts.Практична} · Лаб: ${counts.Лабораторна}</div>
-      `;
-    }
-
-    function openModal(title, subtitle, items) {
-      document.getElementById("infoTitle").textContent = title;
-      document.getElementById("infoSubtitle").textContent = subtitle;
-      document.getElementById("infoList").innerHTML = items.length
-        ? items.map((x) => `<div class="modal-item">${x}</div>`).join("")
-        : `<div class="modal-item">Нічого не знайдено.</div>`;
-      document.getElementById("infoModal").classList.add("open");
     }
 
     function renderContent() {
@@ -497,95 +449,79 @@
       document.getElementById("title").textContent = state.group;
       document.getElementById("weekBtn").textContent = state.week === "num" ? "Чисельник" : "Знаменник";
 
-      const q = state.querySelector ? "" : state.query.trim().toLowerCase();
-      const baseLessons = (SCHEDULE[state.group]?.[state.day] || []).filter((l) => l.w === "all" || l.w === state.week);
-      const lessons = baseLessons.filter((l) => {
-        const typeOk = state.typeFilter === "all" || l.type === state.typeFilter;
-        const text = `${l.subject} ${l.teacher || ""} ${l.room || ""} ${l.building || ""}`.toLowerCase();
-        return typeOk && (!q || text.includes(q));
-      });
-
-      const dayLabel = ctx.isWeekend && state.day === "Пн" ? "Наступний тиждень · Пн" : (isToday ? "Сьогодні" : state.day);
-      document.getElementById("subtitle").textContent = baseLessons.length
-        ? `НЛТУУ · ${dayLabel} · ${lessons.length}/${baseLessons.length} пар · ${baseLessons[0].start}–${baseLessons[baseLessons.length - 1].end}`
-        : `НЛТУУ · ${dayLabel} · Пар немає`;
+      const lessons = (SCHEDULE[state.group]?.[state.day] || []).filter((l) => l.w === "all" || l.w === state.week);
+      const dayLabel = ctx.isWeekend && state.day === "Пн" ? "Наступний · Пн" : (isToday ? "Сьогодні" : state.day);
+      document.getElementById("subtitle").textContent = lessons.length
+        ? `НЛТУУ · ${dayLabel} · ${lessons.length} пар · ${lessons[0].start}–${lessons[lessons.length - 1].end}`
+        : `НЛТУУ · ${dayLabel} · Вільно`;
 
       renderDays();
-      renderWeekStats();
 
-      const liveBar = document.getElementById("liveBar");
-      liveBar.classList.remove("visible");
-      let nowIdx = -1, nextIdx = -1;
+      const live = document.getElementById("liveStrip");
+      live.classList.remove("visible");
+      let nowIdx = -1, nextIdx = -1, drawerStatus = `${dayLabel} · без активної пари`;
 
-      if (isToday && baseLessons.length) {
-        baseLessons.forEach((l, i) => {
+      if (isToday && lessons.length) {
+        lessons.forEach((l, i) => {
           const s = toMin(l.start), e = toMin(l.end);
           if (nowMin >= s && nowMin < e) {
             nowIdx = i;
-            document.getElementById("liveText").innerHTML = `<strong>Зараз:</strong> ${escapeHtml(l.subject)} · ${escapeHtml(l.room)}`;
+            document.getElementById("liveText").innerHTML = `<span class="live-tag">Зараз</span>${esc(l.subject)} · ${esc(l.room)}`;
             document.getElementById("liveTimer").textContent = `до кінця ${fmtMin(e - nowMin)}`;
-            liveBar.classList.add("visible");
-          } else if (nowMin < s && nextIdx === -1) {
-            nextIdx = i;
-          }
+            live.classList.add("visible");
+            drawerStatus = `Зараз: ${l.subject} · ${l.room}`;
+          } else if (nowMin < s && nextIdx === -1) nextIdx = i;
         });
         if (nowIdx === -1 && nextIdx !== -1) {
-          const nl = baseLessons[nextIdx];
-          document.getElementById("liveText").innerHTML = `<strong>Наступна:</strong> ${escapeHtml(nl.subject)} · ${escapeHtml(nl.room)}`;
+          const nl = lessons[nextIdx];
+          document.getElementById("liveText").innerHTML = `<span class="live-tag">Далі</span>${esc(nl.subject)} · ${esc(nl.room)}`;
           document.getElementById("liveTimer").textContent = `через ${fmtMin(toMin(nl.start) - nowMin)}`;
-          liveBar.classList.add("visible");
+          live.classList.add("visible");
+          drawerStatus = `Далі: ${nl.subject} · ${nl.room}`;
         }
       }
+      syncDrawerUI(drawerStatus);
 
       if (!lessons.length) {
-        lessonsList.innerHTML = `<div class="empty">За поточним фільтром пар немає.</div>`;
+        lessonsList.innerHTML = `<div class="box" style="text-align:center;padding:24px;">Пар за фільтром немає.</div>`;
         return;
       }
 
-      lessonsList.innerHTML = lessons.map((l) => {
-        const baseIdx = baseLessons.indexOf(l);
-        const isNow = isToday && baseIdx === nowIdx;
-        const isNext = isToday && nowIdx === -1 && baseIdx === nextIdx;
-        const noteKey = `${state.group}:${l.subject}`;
-        const noteText = notes[noteKey] || "";
+      lessonsList.innerHTML = lessons.map((l, i) => {
+        const isNow = isToday && i === nowIdx;
+        const isNext = isToday && nowIdx === -1 && i === nextIdx;
         return `
-          <article class="card ${isNow ? "now" : ""} ${isNext ? "next" : ""}">
+          <article class="lesson ${isNow ? "now" : ""}">
             <div>
-              <div class="time-start">${escapeHtml(l.start)}</div>
-              <div class="time-end">${escapeHtml(l.end)}</div>
+              <div class="time-main">${esc(l.start)}</div>
+              <div class="time-sub">${esc(l.end)}</div>
             </div>
-            <div>
-              <div class="subject">${escapeHtml(l.subject)}</div>
-              <button type="button" class="teacher-btn" data-teacher="${encodeURIComponent(l.teacher || "—")}">
-                <span>${escapeHtml(l.teacher || "—")}</span>
-              </button>
-              ${noteText ? `<div class="note-box">${escapeHtml(noteText)}</div>` : ""}
-              <div class="tags">
-                <span class="tag type-${escapeHtml(l.type)}">${escapeHtml(l.type)}</span>
-                <span class="tag room">${escapeHtml(l.room)} · ${escapeHtml(l.building)}</span>
-                ${isNow ? `<span class="tag state">Зараз</span>` : ""}
-                ${isNext ? `<span class="tag state">Наступна</span>` : ""}
+            <div class="lesson-body">
+              <div class="lesson-title">${esc(l.subject)}</div>
+              <button type="button" class="teacher-link" data-t="${encodeURIComponent(l.teacher || "—")}">${esc(l.teacher || "—")}</button>
+              <div class="meta-row">
+                <span class="pill">${esc(l.type)}</span>
+                <span class="pill">${esc(l.room)} · ${esc(l.building)}</span>
+                ${isNow ? `<span class="pill accent">Зараз</span>` : ""}
+                ${isNext ? `<span class="pill accent">Наступна</span>` : ""}
               </div>
             </div>
-          </article>
-        `;
+          </article>`;
       }).join("");
 
-      lessonsList.querySelectorAll(".teacher-btn").forEach((btn) => {
-        btn.onclick = () => {
-          const teacher = decodeURIComponent(btn.dataset.teacher || "");
-          const list = [];
-          DAYS.forEach((d) => {
-            (SCHEDULE[state.group]?.[d] || [])
-              .filter((l) => (l.w === "all" || l.w === state.week) && l.teacher === teacher)
-              .forEach((l) => list.push(`<strong>${escapeHtml(d)} · ${escapeHtml(l.start)}–${escapeHtml(l.end)}</strong><br>${escapeHtml(l.subject)} · ${escapeHtml(l.room)}`));
-          });
-          openModal(teacher, `${state.group} · ${state.week === "num" ? "Чисельник" : "Знаменник"}`, list);
+      lessonsList.querySelectorAll(".teacher-link").forEach((b) => {
+        b.onclick = () => {
+          const t = decodeURIComponent(b.dataset.t || "");
+          const items = [];
+          DAYS.forEach((d) => (SCHEDULE[state.group]?.[d] || [])
+            .filter((l) => (l.w === "all" || l.w === state.week) && l.teacher === t)
+            .forEach((l) => items.push(`<strong>${esc(d)} ${esc(l.start)}–${esc(l.end)}</strong><br>${esc(l.subject)} · ${esc(l.room)}`)));
+          openModal(t, state.group, items);
         };
       });
     }
 
-    function resetSwipeStyles() {
+    function resetSwipe() {
       lessonsList.classList.remove("dragging", "prep-left", "prep-right");
       lessonsList.style.transform = "";
       lessonsList.style.opacity = "";
@@ -593,113 +529,56 @@
 
     function switchDay(nextDay, dir) {
       state.day = nextDay;
-      resetSwipeStyles();
+      resetSwipe();
       renderContent();
       lessonsList.classList.add(dir < 0 ? "prep-right" : "prep-left");
       lessonsList.getBoundingClientRect();
       requestAnimationFrame(() => lessonsList.classList.remove("prep-left", "prep-right"));
     }
 
-    let startX = 0, startY = 0, dx = 0, dragging = false, horizontal = false;
+    let sx = 0, sy = 0, dx = 0, drag = false, horiz = false;
     swipeStage.addEventListener("touchstart", (e) => {
       if (e.touches.length !== 1) return;
-      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
-      dx = 0; dragging = true; horizontal = false; lessonsList.classList.add("dragging");
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; drag = true; horiz = false;
+      lessonsList.classList.add("dragging");
     }, { passive: true });
     swipeStage.addEventListener("touchmove", (e) => {
-      if (!dragging) return;
-      const mx = e.touches[0].clientX - startX, my = e.touches[0].clientY - startY;
-      if (!horizontal) {
-        if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.2) horizontal = true;
-        else if (Math.abs(my) > 12) { dragging = false; resetSwipeStyles(); return; }
+      if (!drag) return;
+      const mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
+      if (!horiz) {
+        if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.2) horiz = true;
+        else if (Math.abs(my) > 12) { drag = false; resetSwipe(); return; }
       }
-      if (horizontal) {
+      if (horiz) {
         dx = mx;
         lessonsList.style.transform = `translateX(${dx}px)`;
         lessonsList.style.opacity = String(Math.max(0.45, 1 - Math.abs(dx) / 340));
       }
     }, { passive: true });
     function endSwipe() {
-      if (!dragging) return;
-      dragging = false;
-      const idx = DAYS.indexOf(state.day);
-      if (horizontal && dx < -60 && idx < DAYS.length - 1) switchDay(DAYS[idx + 1], -1);
-      else if (horizontal && dx > 60 && idx > 0) switchDay(DAYS[idx - 1], 1);
-      else resetSwipeStyles();
+      if (!drag) return;
+      drag = false;
+      const i = DAYS.indexOf(state.day);
+      if (horiz && dx < -60 && i < DAYS.length - 1) switchDay(DAYS[i + 1], -1);
+      else if (horiz && dx > 60 && i > 0) switchDay(DAYS[i - 1], 1);
+      else resetSwipe();
     }
     swipeStage.addEventListener("touchend", endSwipe, { passive: true });
     swipeStage.addEventListener("touchcancel", endSwipe, { passive: true });
 
     document.getElementById("menuBtn").onclick = () => setDrawer(true);
     document.getElementById("closeDrawerBtn").onclick = () => setDrawer(false);
-    drawerBackdrop.onclick = () => setDrawer(false);
+    document.getElementById("backdrop").onclick = () => setDrawer(false);
     document.getElementById("closeInfoBtn").onclick = () => document.getElementById("infoModal").classList.remove("open");
     document.getElementById("infoModal").onclick = (e) => { if (e.target.id === "infoModal") e.currentTarget.classList.remove("open"); };
-
     document.getElementById("groupSelect").onchange = (e) => { state.group = e.target.value; localStorage.setItem("ki_group", state.group); renderContent(); };
     document.getElementById("themeSelect").onchange = (e) => { state.theme = e.target.value; applyTheme(); };
-    mediaQuery.addEventListener("change", () => { if (state.theme === "auto") applyTheme(); });
+    mq.addEventListener("change", () => { if (state.theme === "auto") applyTheme(); });
     document.getElementById("weekBtn").onclick = () => { state.week = state.week === "num" ? "den" : "num"; renderContent(); };
-    document.getElementById("todayBtn").onclick = () => { const c = getScheduleContext(); state.day = c.day; state.week = c.week; renderContent(); setDrawer(false); };
-    document.getElementById("searchInput").oninput = (e) => { state.query = e.target.value; renderContent(); };
 
-    document.querySelectorAll("#typeFilters .chip").forEach((chip) => {
-      chip.onclick = () => {
-        document.querySelectorAll("#typeFilters .chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        state.typeFilter = chip.dataset.type;
-        renderContent();
-      };
+    document.querySelectorAll("#quickThemes .quick-theme-btn").forEach((btn) => {
+      btn.onclick = () => { state.theme = btn.dataset.theme; applyTheme(); };
     });
-
-    document.getElementById("compareBtn").onclick = () => {
-      const others = Object.keys(SCHEDULE).filter((g) => g !== state.group);
-      const other = others[0] || "КІ-11.2";
-      const a = (SCHEDULE[state.group]?.[state.day] || []).filter((l) => l.w === "all" || l.w === state.week);
-      const b = (SCHEDULE[other]?.[state.day] || []).filter((l) => l.w === "all" || l.w === state.week);
-      const items = [
-        `<strong>${escapeHtml(state.group)} (${a.length} пар):</strong><br>${a.map((l) => `${l.start}–${l.end} ${escapeHtml(l.subject)}`).join("<br>") || "—"}`,
-        `<strong>${escapeHtml(other)} (${b.length} пар):</strong><br>${b.map((l) => `${l.start}–${l.end} ${escapeHtml(l.subject)}`).join("<br>") || "—"}`
-      ];
-      openModal(`Порівняння · ${state.day}`, `${state.week === "num" ? "Чисельник" : "Знаменник"}`, items);
-    };
-
-    document.getElementById("copyDayBtn").onclick = async () => {
-      const list = (SCHEDULE[state.group]?.[state.day] || []).filter((l) => l.w === "all" || l.w === state.week);
-      const text = `${state.group} · ${state.day} (${state.week === "num" ? "Чисельник" : "Знаменник"})\n` +
-        (list.map((l) => `${l.start}–${l.end} — ${l.subject} (${l.room})`).join("\n") || "Пар немає");
-      try { await navigator.clipboard.writeText(text); document.getElementById("syncStatus").textContent = "День скопійовано"; }
-      catch { prompt("Скопіюй:", text); }
-    };
-
-    document.getElementById("icsBtn").onclick = () => {
-      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NLTU//Schedule//UK"];
-      DAYS.forEach((d, idx) => {
-        (SCHEDULE[state.group]?.[d] || []).forEach((l, i) => {
-          const code = ["MO", "TU", "WE", "TH", "FR"][idx];
-          const [sh, sm] = l.start.split(":");
-          const [eh, em] = l.end.split(":");
-          lines.push("BEGIN:VEVENT", `UID:${state.group}-${d}-${i}@nltu`, `RRULE:FREQ=WEEKLY;INTERVAL=${l.w === "all" ? 1 : 2};BYDAY=${code}`,
-            `SUMMARY:${l.subject} (${l.type})`, `LOCATION:${l.room} · ${l.building}`,
-            `DTSTART:20260907T${sh}${sm}00`, `DTEND:20260907T${eh}${em}00`, "END:VEVENT");
-        });
-      });
-      lines.push("END:VCALENDAR");
-      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `schedule-${state.group}.ics`;
-      a.click();
-    };
-
-    document.getElementById("notifyBtn").onclick = async () => {
-      if (!state.notify && "Notification" in window && Notification.permission === "default") {
-        await Notification.requestPermission();
-      }
-      state.notify = !state.notify;
-      localStorage.setItem("ki_notify", state.notify ? "1" : "0");
-      updateNotifyLabel();
-    };
 
     document.getElementById("forceRefreshBtn").onclick = async () => {
       if ("serviceWorker" in navigator) {
@@ -714,61 +593,49 @@
       location.reload();
     };
 
-    document.getElementById("resetPrefsBtn").onclick = () => {
-      localStorage.removeItem("ki_group");
-      localStorage.removeItem("ki_theme");
-      localStorage.removeItem("ki_notify");
-      location.reload();
-    };
-
     document.getElementById("shareBtn").onclick = async () => {
-      if (navigator.share) {
-        try { await navigator.share({ title: `Розклад ${state.group} — НЛТУУ`, url: location.href }); return; }
-        catch (err) { if (err?.name === "AbortError") return; }
-      }
-      try { await navigator.clipboard.writeText(location.href); document.getElementById("syncStatus").textContent = "Посилання скопійовано"; }
-      catch { prompt("Скопіюй посилання:", location.href); }
+      if (navigator.share) { try { await navigator.share({ title: `Розклад ${state.group}`, url: location.href }); return; } catch {} }
+      try { await navigator.clipboard.writeText(location.href); document.getElementById("syncStatus").textContent = "Посилання скопійовано"; } catch {}
     };
 
     let syncing = false;
     async function syncSchedule() {
       if (syncing) return;
       syncing = true;
-      const statusEl = document.getElementById("syncStatus");
-      statusEl.textContent = "Оновлення...";
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
+      const st = document.getElementById("syncStatus");
+      st.textContent = "Оновлення...";
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), 5000);
       try {
-        const res = await fetch(`${SCHEDULE_URL}?t=${Date.now()}`, { cache: "no-store", signal: controller.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await fetch(`${SCHEDULE_URL}?t=${Date.now()}`, { cache: "no-store", signal: ctrl.signal });
+        if (!res.ok) throw new Error();
         const data = await res.json();
-        if (!data || typeof data !== "object" || !data["КІ-11.1"]) throw new Error("Bad JSON");
+        if (!data?.["КІ-11.1"]) throw new Error();
         SCHEDULE = data;
-        if (!SCHEDULE[state.group]) state.group = Object.keys(SCHEDULE)[0] || "КІ-11.1";
-        const nowIso = new Date().toISOString();
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ updatedAt: nowIso, data }));
-        statusEl.textContent = `Оновлено о ${new Date(nowIso).toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" })}`;
+        const iso = new Date().toISOString();
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ updatedAt: iso, data }));
+        st.textContent = `Оновлено ${new Date(iso).toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" })}`;
         renderContent();
       } catch {
         const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-        statusEl.textContent = cached?.updatedAt
-          ? `Офлайн-копія (${new Date(cached.updatedAt).toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" })})`
-          : "Очікування schedule.json";
-      } finally {
-        clearTimeout(timeout);
-        syncing = false;
-      }
+        st.textContent = cached?.updatedAt ? `Офлайн · ${new Date(cached.updatedAt).toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" })}` : "Очікування schedule.json";
+      } finally { clearTimeout(tm); syncing = false; }
     }
 
     document.getElementById("syncBtn").onclick = syncSchedule;
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncSchedule(); });
     window.addEventListener("online", syncSchedule);
 
-    const initialCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-    if (initialCache?.data?.["КІ-11.1"]) SCHEDULE = initialCache.data;
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {});
+      });
+    }
+
+    const cached0 = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+    if (cached0?.data?.["КІ-11.1"]) SCHEDULE = cached0.data;
 
     applyTheme();
-    updateNotifyLabel();
     renderContent();
     syncSchedule();
     setInterval(renderContent, 30000);
