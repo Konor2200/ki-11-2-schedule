@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Розклад КІ — НЛТУ</title>
+  <title>Розклад КІ — НЛТУУ</title>
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <meta name="theme-color" content="#166534">
@@ -46,6 +46,7 @@
       padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
       line-height: 1.35;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .app {
@@ -91,6 +92,11 @@
       font-size: 0.95rem;
       min-height: 44px;
       cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
     }
 
     select {
@@ -125,23 +131,20 @@
       font-size: 0.92rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .day-btn:active {
-      transform: scale(0.96);
     }
 
     .day-btn.active {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--text);
+      box-shadow: 0 0 0 1px var(--accent-soft);
     }
 
     .summary {
       font-size: 0.86rem;
       color: var(--muted);
       margin: 0 2px 10px;
+      transition: opacity 0.2s ease;
     }
 
     .swipe-stage {
@@ -155,7 +158,7 @@
       flex-direction: column;
       gap: 10px;
       will-change: transform, opacity;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
     }
 
     .lessons.dragging {
@@ -163,25 +166,36 @@
     }
 
     .lessons.exit-left {
-      transform: translateX(-28%);
+      transform: translateX(-30%) scale(0.98);
       opacity: 0;
     }
 
     .lessons.exit-right {
-      transform: translateX(28%);
+      transform: translateX(30%) scale(0.98);
       opacity: 0;
     }
 
     .lessons.enter-from-right {
       transition: none;
-      transform: translateX(24%);
+      transform: translateX(26%) scale(0.98);
       opacity: 0;
     }
 
     .lessons.enter-from-left {
       transition: none;
-      transform: translateX(-24%);
+      transform: translateX(-26%) scale(0.98);
       opacity: 0;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .card {
@@ -193,6 +207,9 @@
       grid-template-columns: 64px 1fr;
       gap: 12px;
       align-items: start;
+      animation: cardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 45ms);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .card.next {
@@ -287,10 +304,14 @@
       padding: 24px 16px;
       text-align: center;
       color: var(--muted);
+      animation: cardIn 0.25s ease both;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .lessons, .day-btn { transition: none; }
+      body, select, button, .lessons, .card, .empty, .summary {
+        transition: none;
+        animation: none;
+      }
     }
   </style>
 </head>
@@ -306,7 +327,7 @@
 
     <div class="toolbar">
       <select id="groupSelect" aria-label="Вибір групи">
-        <option value="КІ-11.1">Група: pizdaІ-11.1</option>
+        <option value="КІ-11.1">Група: КІ-11.1</option>
         <option value="КІ-11.2">Група: КІ-11.2</option>
         <option value="КІ-12">Група: КІ-12</option>
       </select>
@@ -327,55 +348,55 @@
     const SCHEDULE = {
       "КІ-11.1": {
         "Пн": [
-          { start: "10:20", end: "11:40", subject: "Алгебра та геометрія", room: "а.805 к.1", building: "Корпус 1", teacher: "Горбачевський І.Я.", type: "Практична" },
-          { start: "12:10", end: "13:30", subject: "Дискретна математика", room: "а.6", building: "Головний корпус", teacher: "Капран І.Д.", type: "Лекція" },
-          { start: "14:30", end: "15:50", subject: "Алгебра та геометрія", room: "а.56", building: "Головний корпус", teacher: "Думанський О.І.", type: "Лекція" },
-          { start: "16:20", end: "17:40", subject: "Алгоритмізація та програмування", room: "а.50", building: "Головний корпус", teacher: "Іванець І.", type: "Лабораторна" }
+          { start: "10:20", end: "11:40", subject: "Алгебра та геометрія", room: "а.805 к.1", building: "Стікляшка", teacher: "Горбачевський І.Я.", type: "Практична" },
+          { start: "12:10", end: "13:30", subject: "Дискретна математика", room: "а.6", building: "Адмінка", teacher: "Капран І.Д.", type: "Лекція" },
+          { start: "14:30", end: "15:50", subject: "Алгебра та геометрія", room: "а.56", building: "Адмінка", teacher: "Думанський О.І.", type: "Лекція" },
+          { start: "16:20", end: "17:40", subject: "Алгоритмізація та програмування", room: "а.50", building: "Адмінка", teacher: "Іванець І.", type: "Лабораторна" }
         ],
         "Вт": [
-          { start: "10:20", end: "11:40", subject: "Архітектура комп'ютерів", room: "а.201", building: "Головний корпус", teacher: "Шевчук В.М.", type: "Лекція" },
-          { start: "12:10", end: "13:30", subject: "Алгоритмізація та програмування", room: "а.112", building: "Головний корпус", teacher: "Мельник О.П.", type: "Практична" }
+          { start: "10:20", end: "11:40", subject: "Архітектура комп'ютерів", room: "а.201", building: "Адмінка", teacher: "Шевчук В.М.", type: "Лекція" },
+          { start: "12:10", end: "13:30", subject: "Алгоритмізація та програмування", room: "а.112", building: "Адмінка", teacher: "Мельник О.П.", type: "Практична" }
         ],
         "Ср": [
-          { start: "08:30", end: "09:50", subject: "Операційні системи", room: "а.204", building: "Головний корпус", teacher: "Бондар М.В.", type: "Лекція" },
-          { start: "10:20", end: "11:40", subject: "Операційні системи", room: "а.115", building: "Головний корпус", teacher: "Бондар М.В.", type: "Лабораторна" }
+          { start: "08:30", end: "09:50", subject: "Операційні системи", room: "а.204", building: "Адмінка", teacher: "Бондар М.В.", type: "Лекція" },
+          { start: "10:20", end: "11:40", subject: "Операційні системи", room: "а.115", building: "Адмінка", teacher: "Бондар М.В.", type: "Лабораторна" }
         ],
         "Чт": [
-          { start: "12:10", end: "13:30", subject: "Бази даних", room: "а.108", building: "Головний корпус", teacher: "Савченко І.Р.", type: "Лекція" },
-          { start: "14:30", end: "15:50", subject: "Бази даних", room: "а.112", building: "Головний корпус", teacher: "Савченко І.Р.", type: "Лабораторна" }
+          { start: "12:10", end: "13:30", subject: "Бази даних", room: "а.108", building: "Адмінка", teacher: "Савченко І.Р.", type: "Лекція" },
+          { start: "14:30", end: "15:50", subject: "Бази даних", room: "а.112", building: "Адмінка", teacher: "Савченко І.Р.", type: "Лабораторна" }
         ],
         "Пт": [
-          { start: "08:30", end: "09:50", subject: "Іноземна мова", room: "а.402", building: "Корпус 1", teacher: "Поліщук Н.А.", type: "Практична" }
+          { start: "08:30", end: "09:50", subject: "Іноземна мова", room: "а.402", building: "Стікляшка", teacher: "Поліщук Н.А.", type: "Практична" }
         ]
       },
       "КІ-11.2": {
         "Пн": [
-          { start: "10:20", end: "11:40", subject: "Алгебра та геометрія", room: "а.805 к.1", building: "Корпус 1", teacher: "Горбачевський І.Я.", type: "Практична" },
-          { start: "12:10", end: "13:30", subject: "Дискретна математика", room: "а.6", building: "Головний корпус", teacher: "Капран І.Д.", type: "Лекція" },
-          { start: "14:30", end: "15:50", subject: "Алгебра та геометрія", room: "а.56", building: "Головний корпус", teacher: "Думанський О.І.", type: "Лекція" },
-          { start: "16:20", end: "17:40", subject: "Алгоритмізація та програмування", room: "а.50", building: "Головний корпус", teacher: "Іванець І.", type: "Лабораторна" }
+          { start: "10:20", end: "11:40", subject: "Алгебра та геометрія", room: "а.805 к.1", building: "Стікляшка", teacher: "Горбачевський І.Я.", type: "Практична" },
+          { start: "12:10", end: "13:30", subject: "Дискретна математика", room: "а.6", building: "Адмінка", teacher: "Капран І.Д.", type: "Лекція" },
+          { start: "14:30", end: "15:50", subject: "Алгебра та геометрія", room: "а.56", building: "Адмінка", teacher: "Думанський О.І.", type: "Лекція" },
+          { start: "16:20", end: "17:40", subject: "Алгоритмізація та програмування", room: "а.50", building: "Адмінка", teacher: "Іванець І.", type: "Лабораторна" }
         ],
         "Вт": [
-          { start: "08:30", end: "09:50", subject: "Дискретна математика", room: "а.305", building: "Головний корпус", teacher: "Ткаченко Р.О.", type: "Практична" }
+          { start: "08:30", end: "09:50", subject: "Дискретна математика", room: "а.305", building: "Адмінка", teacher: "Ткаченко Р.О.", type: "Практична" }
         ],
         "Ср": [
-          { start: "10:20", end: "11:40", subject: "Операційні системи", room: "а.204", building: "Головний корпус", teacher: "Бондар М.В.", type: "Лекція" }
+          { start: "10:20", end: "11:40", subject: "Операційні системи", room: "а.204", building: "Адмінка", teacher: "Бондар М.В.", type: "Лекція" }
         ],
         "Чт": [
-          { start: "10:20", end: "11:40", subject: "Бази даних", room: "а.108", building: "Головний корпус", teacher: "Савченко І.Р.", type: "Практична" }
+          { start: "10:20", end: "11:40", subject: "Бази даних", room: "а.108", building: "Адмінка", teacher: "Савченко І.Р.", type: "Практична" }
         ],
         "Пт": []
       },
       "КІ-12": {
         "Пн": [
-          { start: "10:20", end: "11:40", subject: "Вступ до спеціальності", room: "а.101", building: "Головний корпус", teacher: "Шевчук В.М.", type: "Лекція" }
+          { start: "10:20", end: "11:40", subject: "Вступ до спеціальності", room: "а.101", building: "Адмінка", teacher: "Шевчук В.М.", type: "Лекція" }
         ],
         "Вт": [
-          { start: "12:10", end: "13:30", subject: "Математичний аналіз", room: "а.301", building: "Головний корпус", teacher: "Ткаченко Р.О.", type: "Практична" }
+          { start: "12:10", end: "13:30", subject: "Математичний аналіз", room: "а.301", building: "Адмінка", teacher: "Ткаченко Р.О.", type: "Практична" }
         ],
         "Ср": [],
         "Чт": [
-          { start: "08:30", end: "09:50", subject: "Основи програмування", room: "а.110", building: "Головний корпус", teacher: "Мельник О.П.", type: "Лабораторна" }
+          { start: "08:30", end: "09:50", subject: "Основи програмування", room: "а.110", building: "Адмінка", teacher: "Мельник О.П.", type: "Лабораторна" }
         ],
         "Пт": []
       }
@@ -455,7 +476,7 @@
       lessonsList.innerHTML = lessons.map((l, i) => {
         const isNext = i === nextIdx;
         return `
-          <article class="card ${isNext ? "next" : ""}">
+          <article class="card ${isNext ? "next" : ""}" style="--i:${i}">
             <div class="time-col">
               <span class="time-start">${l.start}</span>
               <span class="time-end">${l.end}</span>
@@ -502,9 +523,9 @@
           lessonsList.classList.remove("enter-from-left", "enter-from-right");
           setTimeout(() => {
             isAnimating = false;
-          }, 260);
+          }, 300);
         });
-      }, 170);
+      }, 180);
     }
 
     let startX = 0;
@@ -543,7 +564,7 @@
         const idx = DAYS.indexOf(state.day);
         const atEdge = (dx > 0 && idx === 0) || (dx < 0 && idx === DAYS.length - 1);
         const dampedDx = atEdge ? dx * 0.25 : dx;
-        const opacity = Math.max(0.45, 1 - Math.abs(dampedDx) / 360);
+        const opacity = Math.max(0.45, 1 - Math.abs(dampedDx) / 340);
         lessonsList.style.transform = `translateX(${dampedDx}px)`;
         lessonsList.style.opacity = opacity;
       }
