@@ -104,16 +104,3 @@
     ]
   }
 }
-```[cite: 5, 6, 7, 8]
-
-### 2. В `index.html` онови список груп у `<select id="groupSelect">`
-
-Знайди цей блок і заміни `<option value="КІ-12">КІ-12</option>` на два рядки:
-
-```html
-<select id="groupSelect" aria-label="Вибір групи">
-  <option value="КІ-11.1">КІ-11.1</option>
-  <option value="КІ-11.2">КІ-11.2</option>
-  <option value="КІ-12.1">КІ-12.1</option>
-  <option value="КІ-12.2">КІ-12.2</option>
-</select>
